@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "649594347502",
+    "project_id": "marilace",
+    "storage_bucket": "marilace.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:649594347502:android:3b4abc232812aad62ff8ff",
+        "android_client_info": {
+          "package_name": "com.anonymous.marilacemobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "649594347502-85ms8dnl5nrsa9t1s851ca680svjpqas.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.anonymous.marilacemobile",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "649594347502-c8ekv1jkncrcbltqvntqndp7901chclt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiZ6MmxDfdAcvLZIz2DHlpZoeUuLWFjEA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "649594347502-c8ekv1jkncrcbltqvntqndp7901chclt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

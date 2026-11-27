@@ -1,22 +1,23 @@
 import { Botao } from "@/components/buttons/Botao";
+import { BtnGoogle } from "@/components/buttons/BtnGoogle";
 import { Cores } from "@/constants/Cores";
 import { Fontes } from "@/constants/Fontes";
 import { useAutenticacao } from "@/hooks/useAutenticacao";
 import { UsuarioTipo } from "@/types/Usuario";
 import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid";
 import { router } from "expo-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
-    Alert,
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -28,7 +29,10 @@ export default function Login() {
     senha: "",
   });
 
-  const { validarUsuario } = useAutenticacao();
+  const { validarUsuario, autenticarComGoogle } = useAutenticacao();
+
+  const [autenticandoGoogle, setAutenticandoGoogle] = useState(false);
+  const googleLoginEmAndamento = useRef(false);
 
   const verificarUsuario = async () => {
     if (!usuario.email || !usuario.senha) {
@@ -50,6 +54,26 @@ export default function Login() {
     }
   };
 
+  const entrarComGoogle = async () => {
+    if (googleLoginEmAndamento.current) return;
+
+    googleLoginEmAndamento.current = true;
+    setAutenticandoGoogle(true);
+
+    try {
+      const resultado = await autenticarComGoogle();
+
+      if (resultado === "Sucesso!") {
+        router.replace("/(logado)/home");
+      } else {
+        Alert.alert("Atenção", resultado);
+      }
+    } finally {
+      googleLoginEmAndamento.current = false;
+      setAutenticandoGoogle(false);
+    }
+  };
+
   const abrirRegistro = () => {
     router.push("/registro");
   };
@@ -64,63 +88,59 @@ export default function Login() {
 
       <Pressable style={styles.cabecalho} onPress={voltar}>
         <FontAwesomeFreeSolid
-        name="arrow-left"
-        color={Cores.branco}
-        size={24}
-        style={styles.voltar}
+          name="arrow-left"
+          color={Cores.branco}
+          size={24}
+          style={styles.voltar}
         />
       </Pressable>
 
       <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === "android" ? "padding" : undefined}
+        style={styles.flex}
+        behavior={Platform.OS === "android" ? "padding" : undefined}
       >
         <ScrollView
-        contentContainerStyle={styles.conteudo}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.conteudo}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
         >
           <Text style={styles.titulo}>Log-in</Text>
 
           <Text style={styles.rotulo}>E-mail</Text>
           <View style={styles.sombra}>
             <TextInput
-            style={styles.campo}
-            value={usuario.email}
-            onChangeText={(valor) => setUsuario({ ...usuario, email: valor })}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoComplete="email"
+              style={styles.campo}
+              value={usuario.email}
+              onChangeText={(valor) => setUsuario({ ...usuario, email: valor })}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoComplete="email"
             />
           </View>
 
           <Text style={styles.rotulo}>Senha</Text>
           <View style={styles.sombra}>
             <TextInput
-            style={styles.campo}
-            value={usuario.senha}
-            onChangeText={(valor) => setUsuario({ ...usuario, senha: valor })}
-            autoCapitalize="none"
-            autoComplete="password"
+              style={styles.campo}
+              value={usuario.senha}
+              onChangeText={(valor) => setUsuario({ ...usuario, senha: valor })}
+              autoCapitalize="none"
+              autoComplete="password"
             />
           </View>
 
           <View style={styles.acoes}>
             <Botao texto="Entrar" onPress={verificarUsuario} />
-
+            <BtnGoogle />
             <Pressable onPress={abrirRegistro} style={styles.link}>
               <FontAwesomeFreeSolid name="user-plus" color={Cores.branco} />
               <Text style={styles.textoLink}>
                 Não tem uma conta? Registre-se
               </Text>
             </Pressable>
-
           </View>
-
         </ScrollView>
-
       </KeyboardAvoidingView>
-
     </SafeAreaView>
   );
 }

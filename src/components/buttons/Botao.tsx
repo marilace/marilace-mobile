@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     },
     botao: {
         paddingVertical: 8,
-        paddingHorizontal: 56,
+        paddingHorizontal: 64,
         borderWidth: 3,
         borderColor: Cores.preto,
         borderRadius: 999,

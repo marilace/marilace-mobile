@@ -1,4 +1,5 @@
 import { Botao } from "@/components/buttons/Botao";
+import { BtnGoogle } from "@/components/buttons/BtnGoogle";
 import { Cores } from "@/constants/Cores";
 import { Fontes } from "@/constants/Fontes";
 import { useAutenticacao } from "@/hooks/useAutenticacao";
@@ -151,6 +152,7 @@ export default function Registro() {
 
           <View style={styles.acoes}>
             <Botao texto="Entrar" onPress={salvar} />
+            <BtnGoogle />
 
             <Pressable onPress={abrirLogin} style={styles.link}>
               <FontAwesomeFreeSolid
