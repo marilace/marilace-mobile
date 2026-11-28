@@ -343,6 +343,18 @@ export function useAutenticacao() {
     return retorno;
   };
 
+    const atualizarBanner = async (uri: string): Promise<string> => {
+        let retorno = 'sucesso'
+        try {
+            if (!usuario) throw new Error('Usuário não autenticado.')
+            const bannerURL = await enviarImagem(uri)
+            await updateDoc(doc(banco, 'users', usuario.uid), { bannerURL })
+        } catch (error) {
+            retorno = `Erro ao atualizar banner! (${error})`
+        }
+        return retorno
+    }
+
   const alterarUsername = async (novoUsername: string): Promise<string> => {
     let retorno = "sucesso";
     try {
@@ -462,6 +474,7 @@ export function useAutenticacao() {
     deslogar,
     atualizarPerfil,
     atualizarFotoPerfil,
+    atualizarBanner,
     alterarUsername,
     recuperarSenha,
     verificarCodigoRedefinicao,
