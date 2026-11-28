@@ -22,13 +22,14 @@ import { useAutenticacao } from '@/hooks/useAutenticacao'
 import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 
 export default function EditarPerfil() {
-    const { usuario, atualizarPerfil, atualizarFotoPerfil, alterarUsername } = useAutenticacao()
+    const { usuario, atualizarPerfil, atualizarFotoPerfil, atualizarBanner, alterarUsername } = useAutenticacao()
 
     const [nome, setNome] = useState('')
     const [username, setUsername] = useState('')
     const [bio, setBio] = useState('')
     const [emblemas, setEmblemas] = useState<string[]>([])
     const [fotoUri, setFotoUri] = useState<string | null>(null)
+    const [bannerUri, setBannerUri] = useState<string | null>(null)
 
     const [salvando, setSalvando] = useState(false)
     const [erro, setErro] = useState('')
@@ -40,6 +41,7 @@ export default function EditarPerfil() {
             setUsername(usuario.username ?? '')
             setBio(usuario.bio ?? '')
             setEmblemas(usuario.emblemas ?? [])
+            setBannerUri(usuario.bannerURL ?? null)
             setFotoUri(null)
             setErro('')
         }
@@ -76,6 +78,29 @@ export default function EditarPerfil() {
         }
     }
 
+    const escolherBanner = async () => {
+        const permissao = await ImagePicker.requestMediaLibraryPermissionsAsync()
+
+        if (!permissao.granted) {
+            Alert.alert(
+                'Permissão necessária',
+                'Precisamos de acesso às suas fotos para trocar o banner.'
+            )
+            return
+        }
+
+        const resultado = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            quality: 0.8,
+            aspect: [3, 1],
+            allowsEditing: true,
+        })
+
+        if (!resultado.canceled) {
+            setBannerUri(resultado.assets[0].uri)
+        }
+    }
+
     const fechar = () => {
         router.back()
     }
@@ -103,7 +128,15 @@ export default function EditarPerfil() {
                     return
                 }
             }
-
+            // 1.2. Banner
+            if (bannerUri) {
+                const retornoBanner = await atualizarBanner(bannerUri)
+                if (retornoBanner !== 'sucesso') {
+                    setErro(retornoBanner)
+                    setSalvando(false)
+                    return
+                }
+            }
             // 2. Username
             const usernameFormatado = username.toLowerCase().trim()
             if (usernameFormatado !== usuario?.username) {
@@ -167,6 +200,27 @@ export default function EditarPerfil() {
                     showsVerticalScrollIndicator={false}
                 >
                     <View style={styles.containerFoto}>
+                        <Pressable
+                            onPress={escolherBanner}
+                            style={styles.bannerWrapper}
+                        >
+                            <Image
+                                source={{
+                                    uri: bannerUri ?? usuario?.bannerURL ?? 'https://i.imgur.com/6vAOHB9.png',
+                                }}
+                                style={styles.banner}
+                            />
+                            <View style={styles.btnTrocarBanner}>
+                                <FontAwesomeFreeSolid
+                                    name="camera"
+                                    size={12}
+                                    color={Cores.preto}
+                                />
+                                <Text style={styles.btnTrocarBannerTexto}>
+                                    Alterar
+                                </Text>
+                            </View>
+                        </Pressable>
                         <Pressable onPress={escolherFoto} style={styles.avatarWrapper}>
                             {fotoUri || usuario?.photoURL ? (
                                 <Image
@@ -321,19 +375,57 @@ const styles = StyleSheet.create({
         gap: 20,
     },
     containerFoto: {
+        width: '100%',
         alignItems: 'center',
+        gap: 16,
         marginBottom: 4,
+    },
+    bannerWrapper: {
+        width: '100%',
+        aspectRatio: 3,
+        borderRadius: 16,
+        borderWidth: 1,
+        borderColor: "transparent",
+        overflow: 'hidden',
+        backgroundColor: Cores.branco,
+        position: 'relative',
+    },
+    banner: {
+        width: '100%',
+        height: '100%',
+        resizeMode: 'cover',
+    },
+    btnTrocarBanner: {
+        position: 'absolute',
+        right: 5,
+        bottom: 5,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        backgroundColor: Cores.verde,
+        borderWidth: 2,
+        borderColor: Cores.preto,
+        borderRadius: 999,
+        paddingVertical: 6,
+        paddingHorizontal: 12,
+    },
+    btnTrocarBannerTexto: {
+        fontFamily: Fontes.base,
+        fontSize: Fontes.PP,
+        fontWeight: '700',
+        color: Cores.preto,
     },
     avatarWrapper: {
         width: 96,
         height: 96,
+        marginTop: -64,
     },
     avatar: {
         width: 96,
         height: 96,
         borderRadius: 48,
-        borderWidth: 2,
-        borderColor: Cores.primaria,
+        borderWidth: 3,
+        borderColor: Cores.branco,
     },
     avatarPadrao: {
         width: 96,
