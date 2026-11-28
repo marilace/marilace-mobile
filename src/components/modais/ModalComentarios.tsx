@@ -129,7 +129,10 @@ export function ModalComentarios({ aberto, postId, authorId, fechar }: ModalCome
 
     const abrirPerfil = (username: string) => {
         fecharModal()
-        router.push(`/${username}` as any)
+        router.push({
+            pathname: '/perfil/[username]',
+            params: { username },
+        })
     }
 
 
