@@ -88,6 +88,11 @@ export default function Perfil() {
                 <View style={styles.nomeEmblemas}>
                     <Text style={styles.nome}>{perfil.nome}</Text>
                     <Emblemas ids={perfil.emblemas} />
+                    {perfil.pronomes && (
+                        <Text style={styles.pronomes}>
+                            ({perfil.pronomes})
+                        </Text>
+                    )}
                 </View>
                 <Text style={styles.username}>@{perfil.username}</Text>
 
@@ -235,6 +240,11 @@ const styles = StyleSheet.create({
         fontSize: Fontes.M, 
         fontWeight: '700', 
         color: Cores.preto 
+    },
+    pronomes: { 
+        fontFamily: Fontes.base, 
+        fontSize: Fontes.P, 
+        color: Cores.cinza 
     },
     username: { 
         fontFamily: Fontes.base, 
