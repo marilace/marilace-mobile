@@ -49,10 +49,14 @@ export function AutenticacaoProvider({ children }: { children: ReactNode}){
                     email: dados.email ?? autenticacao.currentUser?.email ?? '',
                     nome: dados.displayName,
                     bio: dados.bio,
+                    pronomes: dados.pronomes,
                     photoURL: dados.photoURL,
+                    bannerURL: dados.bannerURL,
                     followersCount: dados.followersCount,
                     followingCount: dados.followingCount,
+                    verificado: dados.verificado === true,
                     emblemas: dados.emblemas ?? [],
+                    admin: dados.admin === true,
                 })
             } else {
                 setUsuario(null)
