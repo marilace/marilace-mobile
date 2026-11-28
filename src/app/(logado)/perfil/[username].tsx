@@ -59,7 +59,11 @@ export default function Perfil() {
 
     const Cabecalho = () => (
         <View>
-            <Image source={{ uri: FUNDO_PADRAO }} style={styles.fundo} />
+            {perfil.bannerURL ? (
+                <Image source={{ uri: perfil.bannerURL }} style={styles.fundo} />
+            ) : (
+                <Image source={{ uri: FUNDO_PADRAO }} style={styles.fundo} />
+            )}
 
             <View style={styles.avatarLinha}>
                 {perfil.photoURL ? (
