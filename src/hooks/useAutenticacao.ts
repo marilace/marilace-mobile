@@ -314,6 +314,7 @@ export function useAutenticacao() {
   const atualizarPerfil = async (dados: {
     displayName: string;
     bio: string;
+    pronomes: string;
     emblemas: string[];
   }): Promise<string> => {
     let retorno = "sucesso";
