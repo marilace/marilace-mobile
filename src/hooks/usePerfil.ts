@@ -39,10 +39,15 @@ export function usePerfil(username: string | undefined) {
                     email: dados.email ?? '',
                     nome: dados.displayName,
                     bio: dados.bio,
+                    pronomes: dados.pronomes,
                     photoURL: dados.photoURL,
+                    bannerURL: dados.bannerURL,
                     followersCount: dados.followersCount,
                     followingCount: dados.followingCount,
                     emblemas: dados.emblemas ?? [],
+                    links: dados.links ?? {},
+                    admin: dados.admin === true,
+                    verificado: dados.verificado === true
                 })
             }
             setCarregando(false)
