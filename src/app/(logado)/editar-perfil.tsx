@@ -27,6 +27,7 @@ export default function EditarPerfil() {
     const [nome, setNome] = useState('')
     const [username, setUsername] = useState('')
     const [bio, setBio] = useState('')
+    const [pronomes, setPronomes] = useState('')
     const [emblemas, setEmblemas] = useState<string[]>([])
     const [fotoUri, setFotoUri] = useState<string | null>(null)
     const [bannerUri, setBannerUri] = useState<string | null>(null)
@@ -40,6 +41,7 @@ export default function EditarPerfil() {
             setNome(usuario.nome ?? '')
             setUsername(usuario.username ?? '')
             setBio(usuario.bio ?? '')
+            setPronomes(usuario.pronomes ?? '')
             setEmblemas(usuario.emblemas ?? [])
             setBannerUri(usuario.bannerURL ?? null)
             setFotoUri(null)
@@ -152,6 +154,7 @@ export default function EditarPerfil() {
             const retornoPerfil = await atualizarPerfil({
                 displayName: nome.trim(),
                 bio: bio.trim(),
+                pronomes: pronomes.trim(),
                 emblemas,
             })
             if (retornoPerfil !== 'sucesso') {
@@ -265,6 +268,19 @@ export default function EditarPerfil() {
                                     maxLength={30}
                                 />
                             </View>
+                        </View>
+                    </View>
+
+                    <View style={styles.campo}>
+                        <Text style={styles.rotulo}>Pronomes</Text>
+                        <View style={styles.sombra}>
+                            <TextInput
+                                style={styles.input}
+                                value={pronomes}
+                                onChangeText={setPronomes}
+                                editable={!salvando}
+                                maxLength={30}
+                            />
                         </View>
                     </View>
 
