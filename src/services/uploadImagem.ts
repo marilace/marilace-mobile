@@ -1,3 +1,5 @@
+import * as FileSystem from 'expo-file-system/legacy'
+
 export async function enviarImagem(uri: string): Promise<string> {
     const formData = new FormData()
 
@@ -8,25 +10,27 @@ export async function enviarImagem(uri: string): Promise<string> {
     } as any)
     formData.append('upload_preset', process.env.EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET as string)
 
-    const resposta = await fetch(
+    const resposta = await FileSystem.uploadAsync(
         `https://api.cloudinary.com/v1_1/${process.env.EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
-        { method: 'POST', body: formData }
+        uri,
+        {
+            httpMethod: 'POST',
+            uploadType: FileSystem.FileSystemUploadType.MULTIPART,
+            fieldName: 'file',
+            parameters: { upload_preset: process.env.EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET as string },
+        }
     )
 
-    if (!resposta.ok) {
+    if (resposta.status !== 200) {
+        console.error('Cloudinary respondeu:', resposta.status, resposta.body)
         throw new Error('Falha ao enviar a imagem.')
     }
 
-    const dados = await resposta.json()
-
-    return dados.secure_url
+    return JSON.parse(resposta.body).secure_url
 }
-
-import * as FileSystem from 'expo-file-system/legacy'
 
 export async function enviarFotoGoogle(photoURL: string): Promise<string> {
     const uri = `${FileSystem.cacheDirectory}foto-google.jpg`
-
     const resposta = await FileSystem.downloadAsync(photoURL, uri)
 
     if (resposta.status !== 200) {
