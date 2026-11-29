@@ -1,5 +1,6 @@
 import { 
     FlatList, 
+    Image,
     Pressable, 
     StyleSheet, 
     Text, 
@@ -12,6 +13,7 @@ import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
 import { CabecalhoTela } from '@/components/misc/CabecalhoTela'
 import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
+import { useAutenticacao } from '@/hooks/useAutenticacao'
 
 const SECOES = [
     { rota: 'acessibilidade', icone: 'universal-access', titulo: 'Acessibilidade', descricao: 'Personalize o MariLace do seu jeito' },
@@ -22,11 +24,44 @@ const SECOES = [
 ] as const
 
 export default function ConfiguracoesIndex() {
+    const { usuario } = useAutenticacao()
+    const abrirPerfil = () => router.push(`/perfil/${usuario?.username}`)
+
     return (
         <SafeAreaView style={styles.tela}>
             <StatusBar style="dark" />
             <CabecalhoTela titulo="Configurações" />
+            <Pressable style={styles.cardPerfil} onPress={abrirPerfil}>
+                <View style={styles.avatarPerfil}>
+                    {usuario?.photoURL ? (
+                        <Image
+                            source={{ uri: usuario.photoURL }}
+                            style={styles.fotoPerfil}
+                        />
+                    ) : (
+                        <FontAwesomeFreeSolid
+                            name="user"
+                            size={24}
+                            color={Cores.primaria}
+                        />
+                    )}
+                </View>
 
+                <View style={styles.textosPerfil}>
+                    <Text style={styles.nomePerfil}>
+                        {usuario?.nome || 'Meu perfil'}
+                    </Text>
+                    <Text style={styles.usernamePerfil}>
+                        @{usuario?.username}
+                    </Text>
+                </View>
+
+                <FontAwesomeFreeSolid
+                    name="chevron-right"
+                    size={14}
+                    color={Cores.cinza}
+                />
+            </Pressable>
             <FlatList
             data={SECOES}
             keyExtractor={(item) => item.rota}
@@ -84,6 +119,46 @@ const styles = StyleSheet.create({
         flex: 1, 
         backgroundColor: Cores.branco 
     },
+    cardPerfil: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 14,
+        marginHorizontal: 16,
+        marginTop: 12,
+        marginBottom: 8,
+        padding: 16,
+        backgroundColor: Cores.branco,
+        borderRadius: 20,
+    },
+    avatarPerfil: {
+        width: 52,
+        height: 52,
+        borderRadius: 999,
+        backgroundColor: Cores.rosa,
+        alignItems: 'center',
+        justifyContent: 'center',
+        overflow: 'hidden',
+    },
+    fotoPerfil: {
+        width: '100%',
+        height: '100%',
+        borderRadius: 999,
+    },
+    textosPerfil: {
+        flex: 1,
+        gap: 4,
+    },
+    nomePerfil: {
+        fontFamily: Fontes.base,
+        fontSize: Fontes.M,
+        fontWeight: '700',
+        color: Cores.preto,
+    },
+    usernamePerfil: {
+        fontFamily: Fontes.base,
+        fontSize: Fontes.PP,
+        color: Cores.cinza,
+    },
     lista: { 
         padding: 16 
     },
@@ -96,8 +171,6 @@ const styles = StyleSheet.create({
         gap: 12,
         padding: 14,
         borderRadius: 20,
-        borderWidth: 2,
-        borderColor: 'rgba(174,170,178,0.3)',
     },
     iconWrapper: {
         width: 40,

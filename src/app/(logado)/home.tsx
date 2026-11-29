@@ -24,8 +24,7 @@ export default function Forum() {
     const { publicacoes, carregando } = useFeed()
     const [modalAberto, setModalAberto] = useState(false)
 
-    const abrirNovoPost = () => router.push("/(logado)/novo-post")
-    const abrirPerfil = () => router.push(`/perfil/${usuario?.username}`)
+    const abrirConfiguracoes = () => router.push('/(logado)/configuracoes')
     const abrirNotificacoes = () => router.push('/(logado)/notificacoes')
 
     return (
@@ -51,9 +50,9 @@ export default function Forum() {
                     </Pressable>
 
                     <Pressable
-                    onPress={abrirPerfil}
+                    onPress={abrirConfiguracoes}
                     style={styles.btnPerfil} 
-                    accessibilityLabel="Perfil"
+                    accessibilityLabel="Configurações"
                     >
                         {usuario?.photoURL ? (
                             <Image source={{ uri: usuario?.photoURL }} style={styles.avatarImg} />
