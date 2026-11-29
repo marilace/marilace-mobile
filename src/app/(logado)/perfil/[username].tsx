@@ -89,6 +89,9 @@ export default function Perfil() {
             <View style={styles.infoPerfil}>
                 <View style={styles.nomeEmblemas}>
                     <Text style={styles.nome}>{perfil.nome}</Text>
+                    {perfil.verificado && (
+                        <Image source={require('@/assets/images/verificado.png')} style={styles.verificado}/>
+                    )}
                     <Emblemas ids={perfil.emblemas} />
                     {perfil.pronomes && (
                         <Text style={styles.pronomes}>
@@ -252,6 +255,10 @@ const styles = StyleSheet.create({
         fontSize: Fontes.M, 
         fontWeight: '700', 
         color: Cores.preto 
+    },
+    verificado:{
+        width: 16,
+        height: 16,
     },
     pronomes: { 
         fontFamily: Fontes.base, 
