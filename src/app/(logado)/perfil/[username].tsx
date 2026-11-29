@@ -88,7 +88,14 @@ export default function Perfil() {
 
             <View style={styles.infoPerfil}>
                 <View style={styles.nomeEmblemas}>
-                    <Text style={styles.nome}>{perfil.nome}</Text>
+                    <Text style={[
+                        styles.nome, 
+                        perfil.admin && { 
+                            color: Cores.primariaEscura
+                        }
+                    ]}>
+                        {perfil.nome}
+                    </Text>
                     {perfil.verificado && (
                         <Image source={require('@/assets/images/verificado.png')} style={styles.verificado}/>
                     )}
