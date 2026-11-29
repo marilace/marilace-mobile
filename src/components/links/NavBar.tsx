@@ -34,15 +34,15 @@ export function NavBar() {
             </Pressable>
 
             <Pressable
-            onPress={abrirBlog}
+            onPress={abrirSalvos}
             hitSlop={10}
-            accessibilityLabel="Blog"
+            accessibilityLabel="Pesquisar"
             >
                 <FontAwesomeFreeSolid
-                name="book-open"
+                name="magnifying-glass"
                 size={20}
                 color={
-                    pathname === '/blog'
+                    pathname === '/pesquisar'
                         ? Cores.branco
                         : Cores.preto
                 }
@@ -63,15 +63,15 @@ export function NavBar() {
             </View>
 
             <Pressable
-            onPress={abrirSalvos}
+            onPress={abrirBlog}
             hitSlop={10}
-            accessibilityLabel="Salvos"
+            accessibilityLabel="Blog"
             >
                 <FontAwesomeFreeSolid
-                name="bookmark"
+                name="book-open"
                 size={20}
                 color={
-                    pathname === '/salvos'
+                    pathname === '/blog'
                         ? Cores.branco
                         : Cores.preto
                 }
@@ -81,13 +81,13 @@ export function NavBar() {
             <Pressable
             onPress={abrirConfiguracoes}
             hitSlop={10}
-            accessibilityLabel="Configurações"
+            accessibilityLabel="Oportunidades"
             >
                 <FontAwesomeFreeSolid
-                name="gear"
+                name="clipboard"
                 size={20}
                 color={
-                    pathname === '/configuracoes'
+                    pathname === '/oportunidades'
                         ? Cores.branco
                         : Cores.preto
                 }

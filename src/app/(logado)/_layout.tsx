@@ -21,6 +21,8 @@ export default function AuthLayout() {
                     <Stack.Screen name="blog" />
                     <Stack.Screen name="notificacoes" />
                     <Stack.Screen name="salvos" />
+                    <Stack.Screen name="oportunidades" />
+                    <Stack.Screen name="pesquisar" />
                     <Stack.Screen name="novo-post" options={{ presentation: 'modal' }} />
                     <Stack.Screen name="editar-perfil" options={{ presentation: 'modal' }} />
                 </Stack>
