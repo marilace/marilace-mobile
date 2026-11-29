@@ -23,6 +23,7 @@ import { formatarTempo } from '@/utils/formatarTempo'
 import { Post } from '@/components/post/Post'
 import { Emblemas } from '@/components/misc/Emblemas'
 import { router } from 'expo-router'
+import { ModalLinks } from '@/components/modais/ModalLinks'
 
 const FUNDO_PADRAO = 'https://i.imgur.com/6vAOHB9.png'
 
@@ -34,6 +35,7 @@ export default function Perfil() {
     const { publicacoes, carregando: carregandoPosts } = usePublicacoesDoUsuario(perfil?.uid)
     const { seguindo, alternarSeguir, atualizando, ehMeuProprioPerfil } = useSeguir(perfil?.uid)
 
+    const [modalLinksAberto, setModalLinksAberto] = useState(false)
     const [aba, setAba] = useState<Aba>('postagens')
 
     const abrirEdicao = () => router.push('/(logado)/editar-perfil')
@@ -97,6 +99,10 @@ export default function Perfil() {
                 <Text style={styles.username}>@{perfil.username}</Text>
 
                 {!!perfil.bio && <Text style={styles.bio}>{perfil.bio}</Text>}
+                <Pressable  style={styles.btnLinks} onPress={() => setModalLinksAberto(true)}>
+                    <FontAwesomeFreeSolid name="link" size={12} color={Cores.cinza} />
+                    <Text style={styles.btnLinksTexto}>Ver Links</Text>
+                </Pressable>
 
                 {ehMeuProprioPerfil ? (
                     <Pressable style={styles.btnEditar} onPress={abrirEdicao}>
@@ -170,6 +176,12 @@ export default function Perfil() {
                 )}
                 />
             )}
+            <ModalLinks
+            aberto={modalLinksAberto}
+            fechar={() => setModalLinksAberto(false)}
+            links={perfil.links}
+            ehMeuPerfil={ehMeuProprioPerfil}
+            />
         </SafeAreaView>
     )
 }
@@ -256,6 +268,26 @@ const styles = StyleSheet.create({
         fontSize: Fontes.P, 
         color: Cores.preto, 
         marginTop: 4 
+    },
+    btnLinks:{
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: 90,
+        gap: 8,
+        paddingVertical: 4,
+        paddingHorizontal: 8,
+        borderRadius: 999,
+        borderWidth: 2,
+        borderColor: Cores.cinza,
+        backgroundColor: Cores.branco,
+        marginTop: 8,
+    },
+    btnLinksTexto: {
+        fontFamily: Fontes.base,
+        fontSize: Fontes.PP,
+        fontWeight: '600',
+        color: Cores.cinza
     },
     btnSeguir: {
         flexDirection: 'row', 

@@ -45,7 +45,7 @@ function linksLivres(links?: LinksPerfil): LinkLivre[] {
     }))
 }
 
-export default function ModalLinks({
+export function ModalLinks({
     aberto,
     fechar,
     links,
