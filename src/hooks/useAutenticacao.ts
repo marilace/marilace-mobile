@@ -29,6 +29,7 @@ import { AutenticacaoContexto } from "@/contexts/AutenticacaoContexto";
 import { GoogleSignin } from "@/services/GoogleConexao";
 import { enviarImagem, enviarFotoGoogle } from "@/services/uploadImagem";
 import { isSuccessResponse } from "@react-native-google-signin/google-signin";
+import type { LinksPerfil } from "@/types/Usuario";
 
 let googleSignInEmAndamento = false;
 
@@ -379,6 +380,17 @@ export function useAutenticacao() {
     return retorno;
   };
 
+    const atualizarLinks = async (links: LinksPerfil): Promise<string> => {
+        let retorno = 'sucesso'
+        try {
+            if (!usuario) throw new Error('Usuário não autenticado.')
+            await updateDoc(doc(banco, 'users', usuario.uid), { links })
+        } catch (error) {
+            retorno = `Erro ao atualizar links! (${error})`
+        }
+        return retorno
+    }
+
   const recuperarSenha = async (email: string): Promise<string> => {
     let retorno = "Sucesso!";
     try {
@@ -477,6 +489,7 @@ export function useAutenticacao() {
     atualizarFotoPerfil,
     atualizarBanner,
     alterarUsername,
+    atualizarLinks,
     recuperarSenha,
     verificarCodigoRedefinicao,
     redefinirSenha,
