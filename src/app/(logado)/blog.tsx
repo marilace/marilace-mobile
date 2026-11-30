@@ -317,21 +317,23 @@ const styles = StyleSheet.create({
         marginBottom: 16,
     },
     tituloDestaques: {
-        fontSize: 28,
+        fontSize: Fontes.G,
         fontWeight: '600',
         color: Cores.primariaEscura,
+        fontFamily: Fontes.base
     },
     tituloDestaquesMobile: {
-        fontSize: 20,
+        fontSize: Fontes.GG,
     },
     tituloDestaquesDestaque: {
         color: Cores.primaria,
-        fontSize: 38,
+        fontSize: Fontes.XG,
         fontWeight: '700',
+        fontFamily: Fontes.logo
     },
     artigosDestaque: {
         flex: 1,
-        flexDirection: 'row',
+        flexDirection: 'column',
         gap: 24,
     },
     artigosDestaqueMobile: {
@@ -393,13 +395,15 @@ const styles = StyleSheet.create({
         marginBottom: 12,
     },
     artigoTitulo: {
-        fontSize: 20,
+        fontFamily: Fontes.base,
+        fontSize: Fontes.G,
         fontWeight: '700',
         color: Cores.preto,
     },
     artigoDescricao: {
+        fontFamily: Fontes.base,
         marginTop: 8,
-        fontSize: 15,
+        fontSize: Fontes.P,
         lineHeight: 21,
         color: Cores.cinza,
     },
@@ -449,7 +453,8 @@ const styles = StyleSheet.create({
         width: 400,
     },
     tituloArtigosPrincipal: {
-        fontSize: 42,
+        fontFamily: Fontes.base,
+        fontSize: Fontes.XG,
         fontWeight: '900',
         color: Cores.primariaEscura,
         marginLeft: 72,
@@ -457,7 +462,7 @@ const styles = StyleSheet.create({
     },
     tituloArtigosSecundario: {
         fontFamily: Fontes.logo,
-        fontSize: 42,
+        fontSize: Fontes.XXG,
         fontWeight: '400',
         color: Cores.primaria,
         textAlign: 'right',
@@ -488,7 +493,8 @@ const styles = StyleSheet.create({
         width: 200,
     },
     semArtigos: {
-        fontSize: 16,
+        fontFamily: Fontes.base,
+        fontSize: Fontes.M,
         color: Cores.cinza,
         textAlign: 'center',
     },
@@ -498,8 +504,9 @@ const styles = StyleSheet.create({
     tituloCategoria: {
         marginVertical: 32,
         marginHorizontal: 32,
-        fontSize: 24,
+        fontSize: Fontes.GG,
         fontWeight: '600',
+        fontFamily: Fontes.base,
         color: Cores.primariaEscura,
     },
     artigosCategoria: {

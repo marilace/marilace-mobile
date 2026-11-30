@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     },
     separador: { 
         height: 1, 
-        backgroundColor: Cores.cinza, 
+        backgroundColor: Cores.cinzaClaro, 
         marginHorizontal: 16 
     },
 })

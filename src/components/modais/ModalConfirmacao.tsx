@@ -34,9 +34,10 @@ export function ModalConfirmacao({
             <Pressable style={styles.overlay} onPress={cancelar} />
 
             <View style={styles.modal}>
-                <IconAlertTriangle size={48} color={Cores.rosa} />
-
-                <Text style={styles.titulo}>{titulo}</Text>
+                <View style={styles.cabecalho}>
+                    <IconAlertTriangle size={24} color={Cores.rosa} />
+                    <Text style={styles.titulo}>{titulo}</Text>
+                </View>
                 <Text style={styles.mensagem}>{mensagem}</Text>
 
                 <View style={styles.acoes}>
@@ -75,24 +76,27 @@ const styles = StyleSheet.create({
         backgroundColor: Cores.branco,
         borderRadius: 32,
         borderWidth: 2,
-        borderColor: Cores.cinza,
+        borderColor: Cores.cinzaClaro,
         padding: 32,
-        alignItems: 'center',
         gap: 8,
+    },
+    cabecalho: {
+    display: 'flex',
+    flexDirection: 'row',
+    gap: 8
     },
     titulo: {
         fontFamily: Fontes.base,
-        fontSize: Fontes.M,
+        fontSize: Fontes.G,
         fontWeight: '800',
-        color: Cores.primariaEscura,
+        color: Cores.preto,
         textAlign: 'center',
     },
     mensagem: {
         fontFamily: Fontes.base,
-        fontSize: Fontes.PP,
+        fontSize: Fontes.P,
         fontWeight: '500',
         color: Cores.cinza,
-        textAlign: 'center',
         lineHeight: 20,
         marginBottom: 8,
     },

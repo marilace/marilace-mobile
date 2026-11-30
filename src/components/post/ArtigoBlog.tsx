@@ -9,6 +9,7 @@ import {
 import { useSalvo } from '@/hooks/useSalvos'
 import { Cores } from '@/constants/Cores'
 import { IconBookmark, IconBookmarkFilled, IconStar, IconStarFilled } from '@tabler/icons-react-native'
+import { Fontes } from '@/constants/Fontes'
 
 interface ArtigoBlogProps {
     id: string
@@ -121,13 +122,15 @@ const styles = StyleSheet.create({
 
     titulo: {
         marginBottom: 6,
-        fontSize: 16,
+        fontFamily: Fontes.base,
+        fontSize: Fontes.G,
         fontWeight: '700',
         color: Cores.preto,
     },
 
     descricao: {
-        fontSize: 13,
+        fontFamily: Fontes.base,
+        fontSize: Fontes.P,
         lineHeight: 18,
         color: Cores.cinza,
     },

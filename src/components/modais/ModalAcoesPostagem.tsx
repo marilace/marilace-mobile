@@ -25,13 +25,13 @@ export function ModalAcoesPostagem({ aberto, fechar, onEditar, onExcluir }: Moda
                 <View style={styles.puxador} />
 
                 <Pressable style={styles.item} onPress={onEditar}>
-                    <IconPencil size={16} color={Cores.primariaEscura} />
+                    <IconPencil size={16} color={Cores.preto} />
                     <Text style={styles.itemTexto}>Editar</Text>
                 </Pressable>
 
                 <Pressable style={styles.item} onPress={onExcluir}>
-                    <IconTrash size={16} color={Cores.rosa} />
-                    <Text style={[styles.itemTexto, { color: Cores.rosa }]}>Excluir</Text>
+                    <IconTrash size={16} color={Cores.erro} />
+                    <Text style={[styles.itemTexto, { color: Cores.erro }]}>Excluir</Text>
                 </Pressable>
 
                 <Pressable style={styles.btnCancelar} onPress={fechar}>
@@ -84,8 +84,8 @@ const styles = StyleSheet.create({
         marginTop: 8,
         paddingVertical: 14,
         alignItems: 'center',
-        borderTopWidth: 1,
-        borderTopColor: Cores.cinza,
+        borderTopWidth: 2,
+        borderTopColor: Cores.cinzaClaro,
     },
     btnCancelarTexto: {
         fontFamily: Fontes.base,

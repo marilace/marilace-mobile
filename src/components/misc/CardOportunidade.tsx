@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
         borderRadius: 24,
         padding: 18,
         borderWidth: 2,
-        borderColor: Cores.cinza,
+        borderColor: Cores.cinzaClaro,
         gap: 12,
     },
 

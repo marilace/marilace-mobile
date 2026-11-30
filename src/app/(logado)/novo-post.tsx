@@ -175,8 +175,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         paddingHorizontal: 16,
         paddingVertical: 12,
-        borderBottomWidth: 1,
-        borderBottomColor: Cores.cinza,
+        borderBottomWidth: 2,
+        borderBottomColor: Cores.cinzaClaro,
     },
     tituloCabecalho: {
         fontFamily: Fontes.base,
@@ -187,6 +187,7 @@ const styles = StyleSheet.create({
     btnCancelarTexto: {
         fontFamily: Fontes.base,
         fontSize: Fontes.PP,
+        fontWeight: '600',
         color: Cores.cinza,
     },
     btnPostar: {
@@ -281,7 +282,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         paddingVertical: 12,
         borderTopWidth: 1,
-        borderTopColor: Cores.cinza,
+        borderTopColor: Cores.cinzaClaro,
     },
     acao: {
         padding: 4,

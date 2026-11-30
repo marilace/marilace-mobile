@@ -4,7 +4,7 @@ import { Cores } from "@/constants/Cores";
 import { Fontes } from "@/constants/Fontes";
 import { useAutenticacao } from "@/hooks/useAutenticacao";
 import { UsuarioTipo } from "@/types/Usuario";
-import { IconArrowNarrowLeft, IconUserPlus } from "@tabler/icons-react-native";
+import { IconArrowNarrowLeft, IconUserKey } from "@tabler/icons-react-native";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
@@ -154,7 +154,7 @@ export default function Registro() {
             <BtnGoogle />
 
             <Pressable onPress={abrirLogin} style={styles.link}>
-              <IconUserPlus
+              <IconUserKey
               color={Cores.branco}
               />
               <Text style={styles.textoLink}>

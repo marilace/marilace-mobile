@@ -45,17 +45,17 @@ export default function ConfigSobre() {
                 <View style={styles.redes}>
 
                     <Pressable style={[styles.redeItem, styles.github]} onPress={() => Linking.openURL('https://github.com/marilace/marilace-mobile')}>
-                        <IconBrandGithub size={16} color={Cores.primariaEscura} />
+                        <IconBrandGithub size={16} color={Cores.preto} />
                         <Text style={styles.redeTexto}>GitHub</Text>
                     </Pressable>
 
                     <Pressable style={[styles.redeItem, styles.instagram]} onPress={() => Linking.openURL('https://www.instagram.com/projetomarilace/')}>
-                        <IconBrandInstagram size={16} color={Cores.primariaEscura} />
+                        <IconBrandInstagram size={16} color={Cores.preto} />
                         <Text style={styles.redeTexto}>Instagram</Text>
                     </Pressable>
 
                     <Pressable style={[styles.redeItem, styles.email]} onPress={() => Linking.openURL('mailto:projetomarilace@gmail.com')}>
-                        <IconMail size={16} color={Cores.primariaEscura} />
+                        <IconMail size={16} color={Cores.preto} />
                         <Text style={styles.redeTexto}>E-mail</Text>
                     </Pressable>
 
@@ -92,7 +92,7 @@ export const configStyles = StyleSheet.create({
     },
     categoria: {
         fontFamily: Fontes.base,
-        fontSize: Fontes.PP,
+        fontSize: Fontes.P,
         fontWeight: '700',
         textTransform: 'uppercase',
         letterSpacing: 0.5,
@@ -111,7 +111,7 @@ export const configStyles = StyleSheet.create({
 const styles = StyleSheet.create({
     logo: { 
         fontFamily: Fontes.logo, 
-        fontSize: 28, 
+        fontSize: Fontes.XXG, 
         color: Cores.primaria, 
         textAlign: 'center', 
         marginBottom: 8 
@@ -176,12 +176,12 @@ const styles = StyleSheet.create({
     },
     copyright: {
         fontFamily: Fontes.base, 
-        fontSize: 11, 
+        fontSize: Fontes.PP, 
         color: Cores.cinza, 
         textAlign: 'center',
         marginTop: 32, 
         paddingTop: 16, 
         borderTopWidth: 1, 
-        borderTopColor: Cores.cinza,
+        borderTopColor: Cores.cinzaClaro,
     },
 })

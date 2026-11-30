@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
         backgroundColor: Cores.branco,
         borderRadius: 32,
         borderWidth: 2,
-        borderColor: Cores.cinza,
+        borderColor: Cores.cinzaClaro,
         padding: 24,
         gap: 8,
     },

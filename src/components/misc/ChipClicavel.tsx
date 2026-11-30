@@ -38,7 +38,7 @@ export function ChipClicavel({
         >
             <Image
             source={estrela}
-            style={styles.estrela}
+            style={[styles.estrela, selecionado && styles.estrelaAtivo ]}
             resizeMode="contain"
             />
 
@@ -48,7 +48,7 @@ export function ChipClicavel({
 
             <Image
             source={estrela}
-            style={styles.estrela}
+            style={[styles.estrela, selecionado && styles.estrelaAtivo ]}
             resizeMode="contain"
             />
 
@@ -90,8 +90,11 @@ const styles = StyleSheet.create({
         color: Cores.preto,
     },
     estrela: {
-        width: 12,
-        height: 12,
-        tintColor: Cores.preto,
+        width: 10,
+        height: 10,
+        tintColor: Cores.cinza
     },
+    estrelaAtivo: {
+        tintColor: Cores.preto
+    }
 })

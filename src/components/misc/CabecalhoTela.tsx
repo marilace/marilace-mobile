@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         paddingVertical: 14,
         borderBottomWidth: 1,
-        borderBottomColor: Cores.cinza,
+        borderBottomColor: Cores.cinzaClaro,
     },
     titulo: {
         fontFamily: Fontes.base,

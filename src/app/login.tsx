@@ -132,7 +132,7 @@ export default function Login() {
             <Botao texto="Entrar" onPress={verificarUsuario} />
             <BtnGoogle />
             <Pressable onPress={abrirRegistro} style={styles.link}>
-              <IconUserPlus color={Cores.branco} />
+              <IconUserPlus color={Cores.branco} size={16} strokeWidth={2.5}/>
               <Text style={styles.textoLink}>
                 Não tem uma conta? Registre-se
               </Text>

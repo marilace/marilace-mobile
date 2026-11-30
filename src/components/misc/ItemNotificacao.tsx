@@ -45,7 +45,7 @@ export function ItemNotificacao({ notificacao, onPress }: ItemNotificacaoProps) 
     return (
         <Pressable style={[styles.container, !notificacao.lida && styles.naoLida]} onPress={onPress}>
             <View style={[styles.icone, { backgroundColor: cor }]}>
-                <Icon size={16} color={Cores.branco} />
+                <Icon size={20} color={Cores.branco} />
             </View>
 
             <View style={styles.textos}>
@@ -72,8 +72,8 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(195, 160, 238, .1)' 
     },
     icone: { 
-        width: 38, 
-        height: 38, 
+        width: 40, 
+        height: 40, 
         borderRadius: 19, 
         alignItems: 'center', 
         justifyContent: 'center', 

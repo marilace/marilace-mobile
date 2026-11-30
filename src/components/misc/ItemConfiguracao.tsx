@@ -16,7 +16,7 @@ export function ItemConfiguracao({ icone: Icon, titulo, descricao, children }: I
         <View style={styles.item}>
             <View style={styles.info}>
                 <View style={styles.iconWrapper}>
-                    <Icon size={16} color={Cores.primaria} />
+                    <Icon size={20} color={Cores.primaria} />
                 </View>
                 <View style={styles.textos}>
                     <Text style={styles.titulo}>{titulo}</Text>
@@ -34,9 +34,9 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: 12,
-        paddingVertical: 14,
+        paddingVertical: 16,
         borderBottomWidth: 1,
-        borderBottomColor: 'rgba(174,170,178,0.3)',
+        borderBottomColor: Cores.cinzaClaro,
     },
     info: {
         flexDirection: 'row',
@@ -45,12 +45,9 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     iconWrapper: {
-        width: 36,
-        height: 36,
         borderRadius: 999,
-        alignItems: 'center',
+        alignItems: 'flex-start',
         justifyContent: 'center',
-        backgroundColor: 'rgba(195,160,238,0.12)',
     },
     textos: { flex: 1 },
     titulo: {

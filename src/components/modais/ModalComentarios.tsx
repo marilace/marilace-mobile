@@ -7,6 +7,7 @@ import {
     Modal,
     Platform, 
     Pressable, 
+    ScrollView,
     StyleSheet, 
     Text, 
     TextInput, 
@@ -411,7 +412,6 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(0,0,0,0.5)' 
     },
     container: {
-        maxHeight: '85%',
         minHeight: 300,
         backgroundColor: Cores.branco, 
         borderTopLeftRadius: 24, 
@@ -594,12 +594,12 @@ const styles = StyleSheet.create({
         gap: 10, 
         paddingTop: 10, 
         borderTopWidth: 2, 
-        borderTopColor: Cores.cinza 
+        borderTopColor: Cores.cinzaClaro
     },
     inputComentario: { 
         flex: 1, 
         maxHeight: 90, 
-        minHeight: 36,
+        minHeight: 24,
         fontFamily: Fontes.base, 
         fontSize: Fontes.PP, 
         color: Cores.preto, 

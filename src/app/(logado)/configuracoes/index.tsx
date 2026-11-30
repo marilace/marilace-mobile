@@ -73,7 +73,7 @@ export default function ConfiguracoesIndex() {
                 onPress={abrirConfigAcessibilidade}
                 >
                     <View style={styles.iconWrapper}>
-                        <IconAccessible size={18} color={Cores.preto} />
+                        <IconAccessible size={24} color={Cores.preto} />
                     </View>
                     <View style={styles.textos}>
                         <Text style={styles.itemTitulo}>Acessibilidade</Text>
@@ -81,12 +81,14 @@ export default function ConfiguracoesIndex() {
                     <IconChevronRight size={14} color={Cores.cinza} />
                 </Pressable>
 
+                <View style={styles.separador}/>
+
                 <Pressable
                 style={styles.item}
                 onPress={abrirConfigConta}
                 >
                     <View style={styles.iconWrapper}>
-                        <IconUserCog size={18} color={Cores.preto} />
+                        <IconUserCog size={24} color={Cores.preto} />
                     </View>
                     <View style={styles.textos}>
                         <Text style={styles.itemTitulo}>Conta</Text>
@@ -94,12 +96,14 @@ export default function ConfiguracoesIndex() {
                     <IconChevronRight size={14} color={Cores.cinza} />
                 </Pressable>
 
+                <View style={styles.separador}/>
+
                 <Pressable
                 style={styles.item}
                 onPress={abrirConfigNotificacoes}
                 >
                     <View style={styles.iconWrapper}>
-                        <IconBell size={18} color={Cores.preto} />
+                        <IconBell size={24} color={Cores.preto} />
                     </View>
                     <View style={styles.textos}>
                         <Text style={styles.itemTitulo}>Notificações</Text>
@@ -107,12 +111,14 @@ export default function ConfiguracoesIndex() {
                     <IconChevronRight size={14} color={Cores.cinza} />
                 </Pressable>
 
+                <View style={styles.separador}/>
+
                 <Pressable
                 style={styles.item}
                 onPress={abrirConfigPrivacidade}
                 >
                     <View style={styles.iconWrapper}>
-                        <IconShieldLock size={18} color={Cores.preto} />
+                        <IconShieldLock size={24} color={Cores.preto} />
                     </View>
                     <View style={styles.textos}>
                         <Text style={styles.itemTitulo}>Privacidade</Text>
@@ -120,12 +126,14 @@ export default function ConfiguracoesIndex() {
                     <IconChevronRight size={14} color={Cores.cinza} />
                 </Pressable>
 
+                <View style={styles.separador}/>
+
                 <Pressable
                 style={styles.item}
                 onPress={abrirConfigSobre}
                 >
                     <View style={styles.iconWrapper}>
-                        <IconHelp size={18} color={Cores.preto} />
+                        <IconHelp size={24} color={Cores.preto} />
                     </View>
                     <View style={styles.textos}>
                         <Text style={styles.itemTitulo}>Sobre</Text>
@@ -180,6 +188,8 @@ const styles = StyleSheet.create({
         padding: 16,
         backgroundColor: Cores.branco,
         borderRadius: 20,
+        borderWidth: 1,
+        borderColor: Cores.cinzaClaro
     },
     avatarPerfil: {
         width: 52,
@@ -214,13 +224,14 @@ const styles = StyleSheet.create({
         padding: 16 
     },
     separador: { 
-        height: 8 
+        height: 1, 
+        backgroundColor: Cores.cinzaClaro
     },
     item: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 12,
-        padding: 14,
+        gap: 6,
+        padding: 10,
         borderRadius: 20,
     },
     iconWrapper: {

@@ -23,6 +23,7 @@ import { Post } from '@/components/post/Post'
 import { Emblemas } from '@/components/misc/Emblemas'
 import { router } from 'expo-router'
 import { ModalLinks } from '@/components/modais/ModalLinks'
+import { CabecalhoTela } from '@/components/misc/CabecalhoTela'
 import { IconHelp, IconLink, IconMoodConfused, IconUser, IconUserCheck, IconUserEdit, IconUserPlus } from '@tabler/icons-react-native'
 
 const FUNDO_PADRAO = 'https://i.imgur.com/6vAOHB9.png'
@@ -110,7 +111,7 @@ export default function Perfil() {
 
                 {!!perfil.bio && <Text style={styles.bio}>{perfil.bio}</Text>}
                 <Pressable  style={styles.btnLinks} onPress={() => setModalLinksAberto(true)}>
-                    <IconLink size={12} color={Cores.cinza} />
+                    <IconLink size={12} color={Cores.cinza} strokeWidth={2.5}/>
                     <Text style={styles.btnLinksTexto}>Ver Links</Text>
                 </Pressable>
 
@@ -150,6 +151,7 @@ export default function Perfil() {
     return (
         <SafeAreaView style={styles.tela}>
             <StatusBar style="dark" />
+            <CabecalhoTela titulo='Perfil'/>
 
             {carregandoPosts ? (
                 <>
@@ -234,9 +236,11 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     seguidores: { 
+        display: 'flex',
+        flexDirection: 'row',
         alignItems: 'flex-end', 
-        gap: 2, 
-        paddingBottom: 8 
+        gap: 8, 
+        paddingBottom: 8,
     },
     seguidoresTexto: { 
         fontFamily: Fontes.base, 
@@ -343,10 +347,8 @@ const styles = StyleSheet.create({
     abas: {
         flexDirection: 'row', 
         justifyContent: 'space-around', 
-        marginTop: 20, 
+        marginTop: 32, 
         marginBottom: 12,
-        borderBottomWidth: 1, 
-        borderBottomColor: Cores.cinza, 
         paddingBottom: 10,
     },
     aba: { 
@@ -360,7 +362,7 @@ const styles = StyleSheet.create({
     },
     separador: { 
         height: 1, 
-        backgroundColor: Cores.cinza 
+        backgroundColor: Cores.cinzaClaro
     },
     vazio: { 
         alignItems: 'center', 

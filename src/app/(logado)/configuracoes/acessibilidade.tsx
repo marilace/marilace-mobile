@@ -42,7 +42,7 @@ export default function ConfigAcessibilidade() {
                 <Text style={configStyles.categoria}>Leitura</Text>
                 <View style={styles.linhaFonte}>
                     <View style={styles.iconWrapper}>
-                        <IconTextSize size={16} color={Cores.primaria} />
+                        <IconTextSize size={20} color={Cores.primaria} />
                     </View>
                     <View style={{ flex: 1 }}>
                         <Text style={styles.tituloLinha}>Tamanho do texto</Text>
@@ -87,7 +87,7 @@ export const configStyles = StyleSheet.create({
     },
     categoria: {
         fontFamily: Fontes.base,
-        fontSize: Fontes.PP,
+        fontSize: Fontes.P,
         fontWeight: '700',
         textTransform: 'uppercase',
         letterSpacing: 0.5,
@@ -105,12 +105,8 @@ export const configStyles = StyleSheet.create({
 
 const styles = StyleSheet.create({
     iconWrapper: {
-        width: 36, 
-        height: 36, 
-        borderRadius: 999, 
-        alignItems: 'center', 
+        alignItems: 'flex-start', 
         justifyContent: 'center',
-        backgroundColor: 'rgba(195,160,238,0.12)',
     },
     linhaFonte: { 
         flexDirection: 'row', 

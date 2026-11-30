@@ -93,7 +93,12 @@ export const configStyles = StyleSheet.create({
         fontFamily: Fontes.base,
         fontSize: Fontes.PP,
         fontWeight: '700',
-        color: Cores.primariaEscura,
+        color: Cores.cinza,
+        borderRadius: 999,
+        borderColor: Cores.cinza,
+        borderWidth: 2,
+        paddingVertical: 6,
+        paddingHorizontal: 12,
     },
 })
 
@@ -105,7 +110,7 @@ const styles = StyleSheet.create({
     },
     excluir: { 
         fontFamily: Fontes.base, 
-        fontSize: Fontes.PP, 
+        fontSize: Fontes.P, 
         color: Cores.cinza, 
         fontWeight: '600' 
     },
