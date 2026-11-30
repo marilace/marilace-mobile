@@ -8,10 +8,13 @@ import {
     TextInput, 
     View 
 } from 'react-native'
+
+import { IconX } from '@tabler/icons-react-native'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+
 import { usePublicacoes } from '@/hooks/usePublicacoes'
-import { IconX } from '@tabler/icons-react-native'
 
 type ModalEditarPostagemProps = {
     aberto: boolean;

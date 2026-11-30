@@ -6,7 +6,9 @@ import {
     Text,
     View,
 } from 'react-native'
+
 import { Cores } from '@/constants/Cores'
+
 const estrela = require('@/assets/images/estrelaCarregamento.png')
 
 export function TelaCarregamento() {
@@ -68,18 +70,15 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
-
     estrelaContainer: {
         width: 80,
         height: 80,
     },
-
     estrela: {
         width: '100%',
         height: '100%',
         tintColor: Cores.primaria,
     },
-
     texto: {
         marginTop: 24,
         fontSize: 20,

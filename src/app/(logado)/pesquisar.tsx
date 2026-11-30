@@ -10,16 +10,29 @@ import {
     StyleSheet,
 } from 'react-native'
 import { useLocalSearchParams } from 'expo-router'
+
+import { 
+    IconBriefcase, 
+    IconCircleX, 
+    IconClipboardSmile, 
+    IconMoodConfused, 
+    IconNews, 
+    IconSearch, 
+    IconUsers 
+} from '@tabler/icons-react-native'
+
 import { ChipClicavel } from '@/components/misc/ChipClicavel'
 import { CardPerfil } from '@/components/misc/CardPerfil'
 import { CardOportunidade } from '@/components/misc/CardOportunidade'
 import { Post } from '@/components/post/Post'
 import { ArtigoBlog } from '@/components/post/ArtigoBlog'
-import { usePesquisa } from '@/hooks/usePesquisa'
-import { formatarTempo } from '@/utils/formatarTempo'
+
 import { Cores } from '@/constants/Cores'
-import { Fontes } from '../../constants/Fontes';
-import { IconBriefcase, IconCircleX, IconClipboardSmile, IconMoodConfused, IconNews, IconSearch, IconUsers } from '@tabler/icons-react-native'
+import { Fontes } from '@/constants/Fontes';
+
+import { usePesquisa } from '@/hooks/usePesquisa'
+
+import { formatarTempo } from '@/utils/formatarTempo'
 
 type Filtro = 'tudo' | 'pessoas' | 'posts' | 'artigos' | 'oportunidades'
 
@@ -341,17 +354,14 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: Cores.branco,
     },
-
     conteudo: {
         padding: 20,
         paddingBottom: 80,
         gap: 22,
     },
-
     cabecalho: {
         gap: 10,
     },
-
     titulo: {
         fontFamily: Fontes.base,
         fontSize: Fontes.GG,
@@ -361,14 +371,12 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         gap: 10,
     },
-
     subtitulo: {
         fontFamily: Fontes.base,
         fontSize: Fontes.P,
         lineHeight: 21,
         color: Cores.cinza,
     },
-
     barraPesquisa: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -380,7 +388,6 @@ const styles = StyleSheet.create({
         paddingHorizontal: 15,
         height: 50,
     },
-
     input: {
         flex: 1,
         fontFamily: Fontes.base,
@@ -388,74 +395,62 @@ const styles = StyleSheet.create({
         color: Cores.preto,
         paddingVertical: 0,
     },
-
     resultadoCabecalho: {
         display: 'flex',
         flexDirection: 'row',
         gap: 4,
     },
-
     resultadoTitulo: {
         fontFamily: Fontes.base,
         fontSize: Fontes.M,
         fontWeight: '600',
         color: Cores.primariaEscura,
     },
-
     termoPesquisado: {
         fontFamily: Fontes.base,
         fontSize: Fontes.M,
         fontWeight: '600',
         color: Cores.primaria,
     },
-
     filtros: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 8,
         paddingRight: 20,
     },
-
     secao: {
         gap: 14,
     },
-
     tituloSecao: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 9,
     },
-
     textoTituloSecao: {
         fontFamily: Fontes.base,
         fontSize: Fontes.G,
         fontWeight: '600',
         color: Cores.preto,
     },
-
     quantidade: {
         fontFamily: Fontes.base,
         fontSize: Fontes.P,
         color: Cores.cinza,
     },
-
     lista: {
         gap: 15,
     },
-
     carregando: {
         alignItems: 'center',
         justifyContent: 'center',
         paddingVertical: 45,
         gap: 12,
     },
-
     textoCarregando: {
         fontFamily: Fontes.base,
         fontSize: Fontes.M,
         color: Cores.cinza,
     },
-
     vazio: {
         alignItems: 'center',
         justifyContent: 'center',
@@ -463,13 +458,11 @@ const styles = StyleSheet.create({
         paddingVertical: 45,
         gap: 12,
     },
-
     iconeVazio: {
         alignItems: 'center',
         justifyContent: 'center',
         marginBottom: 5,
     },
-
     tituloVazio: {
         fontFamily: Fontes.base,
         fontSize: Fontes.G,
@@ -477,7 +470,6 @@ const styles = StyleSheet.create({
         color: Cores.preto,
         textAlign: 'center',
     },
-
     textoVazio: {
         fontFamily: Fontes.base,
         fontSize: Fontes.P,

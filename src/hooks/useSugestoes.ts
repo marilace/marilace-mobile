@@ -5,9 +5,12 @@ import {
     limit, 
     onSnapshot 
 } from 'firebase/firestore'
-import { banco } from '@/services/Firebase'
-import { type UsuarioTipo } from '@/types/Usuario'
+
 import { useAutenticacao } from '@/hooks/useAutenticacao'
+
+import { banco } from '@/services/Firebase'
+
+import { type UsuarioTipo } from '@/types/Usuario'
 
 export function useSugestoes(quantidade = 4) {
     const { usuario } = useAutenticacao()

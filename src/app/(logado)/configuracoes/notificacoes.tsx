@@ -1,13 +1,20 @@
 import { useState } from 'react'
 import { ScrollView, StyleSheet } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { StatusBar } from 'expo-status-bar'
+import { StatusBar } from 'expo-status-bar' 
+
+import { 
+    IconBell, 
+    IconMail, 
+    IconMessage 
+} from '@tabler/icons-react-native'
+
 import { CabecalhoTela } from '@/components/misc/CabecalhoTela'
 import { ItemConfiguracao } from '@/components/misc/ItemConfiguracao'
 import { ToggleSwitch } from '@/components/buttons/ToggleSwitch'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { IconBell, IconMail, IconMessage } from '@tabler/icons-react-native'
 
 export default function ConfigNotificacoes() {
     const [notifPush, setNotifPush] = useState(true)

@@ -4,6 +4,7 @@ import {
     Text, 
     View 
 } from 'react-native'
+
 import { Cores } from '@/constants/Cores'
 
 const estrela = require('@/assets/images/estrela1.png')
@@ -50,13 +51,11 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         borderColor: Cores.preto,
     },
-
     texto: {
         fontSize: 14,
         color: Cores.preto,
         fontWeight: '600',
     },
-
     estrela: {
         width: 8,
         height: 8,

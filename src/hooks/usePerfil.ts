@@ -6,7 +6,9 @@ import {
     limit, 
     onSnapshot 
 } from 'firebase/firestore'
+
 import { banco } from '@/services/Firebase'
+
 import { type UsuarioTipo } from '@/types/Usuario'
 
 export function usePerfil(username: string | undefined) {

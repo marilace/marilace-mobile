@@ -9,13 +9,17 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import { router } from 'expo-router'
+
+import { IconLock, IconMail } from '@tabler/icons-react-native'
+
 import { CabecalhoTela } from '@/components/misc/CabecalhoTela'
 import { ItemConfiguracao } from '@/components/misc/ItemConfiguracao'
 import { Botao } from '@/components/buttons/Botao'
-import { useAutenticacao } from '@/hooks/useAutenticacao'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { IconLock, IconMail } from '@tabler/icons-react-native'
+
+import { useAutenticacao } from '@/hooks/useAutenticacao'
 
 export default function ConfigConta() {
     const { usuario, deslogar, recuperarSenha } = useAutenticacao()

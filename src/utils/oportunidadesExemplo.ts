@@ -1,10 +1,7 @@
 import { type OportunidadeTipo } from '../types/Oportunidade'
 
 // Dados estáticos de exemplo, usados enquanto ainda não existe uma coleção
-// "oportunidades" no Firestore. Servem para demonstrar o layout da página
-// no TCC. Quando houver um backend real, basta criar um hook (ex.:
-// useOportunidades, no mesmo molde de useArtigos) e substituir esta lista
-// pelos dados vindos do banco.
+// "oportunidades" no Firestore.
 export const oportunidadesExemplo: OportunidadeTipo[] = [
     {
         id: 'exemplo-1',

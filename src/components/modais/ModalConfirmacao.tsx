@@ -4,8 +4,10 @@ import {
     StyleSheet, 
     Text, 
     View } from 'react-native'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+
 import { IconAlertTriangle } from '@tabler/icons-react-native';
 
 type ModalConfirmacaoProps = {
@@ -81,9 +83,9 @@ const styles = StyleSheet.create({
         gap: 8,
     },
     cabecalho: {
-    display: 'flex',
-    flexDirection: 'row',
-    gap: 8
+        display: 'flex',
+        flexDirection: 'row',
+        gap: 8
     },
     titulo: {
         fontFamily: Fontes.base,

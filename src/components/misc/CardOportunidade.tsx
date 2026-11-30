@@ -1,11 +1,23 @@
 
-import { View, Text, TouchableOpacity, StyleSheet, Linking } from 'react-native'
-import { Chip } from '@/components/misc/Chip'
-import { type OportunidadeTipo } from '@/types/Oportunidade'
-import { ICONE_CATEGORIA, COR_CATEGORIA } from '@/utils/categoriasOportunidade'
+import {
+    View, 
+    Text, 
+    TouchableOpacity, 
+    StyleSheet, 
+    Linking 
+} from 'react-native'
+
+import { IconClock, IconMapPin } from '@tabler/icons-react-native'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { IconClock, IconMapPin } from '@tabler/icons-react-native'
+
+import { Chip } from '@/components/misc/Chip'
+
+import { type OportunidadeTipo } from '@/types/Oportunidade'
+
+import { ICONE_CATEGORIA, COR_CATEGORIA } from '@/utils/categoriasOportunidade'
+
 
 interface CardOportunidadeProps {
     oportunidade: OportunidadeTipo
@@ -103,13 +115,11 @@ const styles = StyleSheet.create({
         borderColor: Cores.cinzaClaro,
         gap: 12,
     },
-
     topo: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
     },
-
     iconeCategoria: {
         width: 44,
         height: 44,
@@ -119,18 +129,15 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         borderColor: Cores.preto,
     },
-
     chip: {
         alignItems: 'flex-end',
     },
-
     titulo: {
         fontFamily: Fontes.base,
         fontSize: Fontes.M,
         fontWeight: '700',
         color: Cores.preto,
     },
-
     instituicao: {
         fontFamily: Fontes.base,
         fontSize: Fontes.PP,
@@ -138,20 +145,17 @@ const styles = StyleSheet.create({
         color: Cores.primariaEscura,
         marginTop: -7,
     },
-
     descricao: {
         fontFamily: Fontes.base,
         fontSize: Fontes.P,
         lineHeight: 21,
         color: Cores.preto,
     },
-
     tags: {
         flexDirection: 'row',
         flexWrap: 'wrap',
         gap: 7,
     },
-
     tag: {
         backgroundColor: Cores.branco,
         paddingHorizontal: 10,
@@ -160,32 +164,27 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         borderColor: Cores.cinza,
     },
-
     textoTag: {
         fontFamily: Fontes.base,
         fontSize: Fontes.PP,
         color: Cores.cinza,
         fontWeight: '600',
     },
-
     informacoes: {
         gap: 9,
         paddingTop: 5,
     },
-
     infoItem: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 8,
     },
-
     infoTexto: {
         flex: 1,
         fontFamily: Fontes.base,
         fontSize: Fontes.PP,
         color: Cores.cinza,
     },
-
     botao: {
         backgroundColor: Cores.verde,
         borderRadius: 999,
@@ -198,7 +197,6 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         borderColor: Cores.preto
     },
-
     textoBotao: {
         fontFamily: Fontes.base,
         fontWeight: '700',

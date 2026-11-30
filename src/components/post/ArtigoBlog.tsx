@@ -6,10 +6,18 @@ import {
     Text,
     View,
 } from 'react-native'
-import { useSalvo } from '@/hooks/useSalvos'
-import { Cores } from '@/constants/Cores'
-import { IconBookmark, IconBookmarkFilled, IconStar, IconStarFilled } from '@tabler/icons-react-native'
+
+import { 
+    IconBookmark, 
+    IconBookmarkFilled, 
+    IconStar, 
+    IconStarFilled 
+} from '@tabler/icons-react-native'
+
 import { Fontes } from '@/constants/Fontes'
+import { Cores } from '@/constants/Cores'
+
+import { useSalvo } from '@/hooks/useSalvos'
 
 interface ArtigoBlogProps {
     id: string
@@ -101,13 +109,11 @@ const styles = StyleSheet.create({
         padding: 8,
         overflow: 'hidden',
     },
-
     cardImg: {
         width: '100%',
         height: 200,
         borderRadius: 8,
     },
-
     cardInfo: {
         flexDirection: 'row',
         alignItems: 'flex-start',
@@ -115,11 +121,9 @@ const styles = StyleSheet.create({
         gap: 8,
         padding: 16,
     },
-
     cardTexto: {
         flex: 1,
     },
-
     titulo: {
         marginBottom: 6,
         fontFamily: Fontes.base,
@@ -127,20 +131,17 @@ const styles = StyleSheet.create({
         fontWeight: '700',
         color: Cores.preto,
     },
-
     descricao: {
         fontFamily: Fontes.base,
         fontSize: Fontes.P,
         lineHeight: 18,
         color: Cores.cinza,
     },
-
     cardIcones: {
         flexDirection: 'column',
         gap: 10,
         flexShrink: 0,
     },
-
     iconBtn: {
         width: 32,
         height: 32,
@@ -148,7 +149,6 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         borderRadius: 16,
     },
-
     iconBtnPressed: {
         opacity: 0.6,
         transform: [{ scale: 0.92 }],

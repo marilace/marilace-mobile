@@ -1,6 +1,3 @@
-import { useAutenticacao } from "@/hooks/useAutenticacao";
-import { Cores } from "@/constants/Cores";
-import { Fontes } from "@/constants/Fontes";
 import { router } from "expo-router";
 import { useRef, useState } from "react";
 import { 
@@ -10,6 +7,11 @@ import {
     Text, 
     View
 } from "react-native";
+
+import { Cores } from "@/constants/Cores";
+import { Fontes } from "@/constants/Fontes";
+
+import { useAutenticacao } from "@/hooks/useAutenticacao";
 
 export function BtnGoogle() {
     const { validarUsuario, autenticarComGoogle } = useAutenticacao();

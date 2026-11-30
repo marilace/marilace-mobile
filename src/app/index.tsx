@@ -10,6 +10,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { router } from 'expo-router';
+
 import { Fontes } from '@/constants/Fontes';
 import { Cores } from '@/constants/Cores';
 

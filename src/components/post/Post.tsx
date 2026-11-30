@@ -1,18 +1,37 @@
 import { useState } from 'react'
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
-import { Cores } from '@/constants/Cores'
-import { Fontes } from '@/constants/Fontes'
+import { 
+    Image, 
+    Pressable, 
+    StyleSheet, 
+    Text, 
+    View 
+} from 'react-native'
+import { router } from 'expo-router'
+
+import { 
+    IconBookmark, 
+    IconBookmarkFilled, 
+    IconDots, 
+    IconMessage, 
+    IconShare, 
+    IconStar, 
+    IconStarFilled 
+} from '@tabler/icons-react-native'
+
 import { Emblemas } from '../misc/Emblemas'
-import { useAutenticacao } from '@/hooks/useAutenticacao'
-import { useCurtida } from '@/hooks/useCurtidas'
-import { usePublicacoes } from '@/hooks/usePublicacoes'
-import { useSalvo } from '@/hooks/useSalvos'
+
 import { ModalAcoesPostagem } from '../modais/ModalAcoesPostagem'
 import { ModalEditarPostagem } from '../modais/ModalEditarPostagem'
 import { ModalConfirmacao } from '../modais/ModalConfirmacao'
 import { ModalComentarios } from '../modais/ModalComentarios'
-import { router } from 'expo-router'
-import { IconBookmark, IconBookmarkFilled, IconDots, IconMessage, IconShare, IconStar, IconStarFilled } from '@tabler/icons-react-native'
+
+import { Cores } from '@/constants/Cores'
+import { Fontes } from '@/constants/Fontes'
+
+import { useAutenticacao } from '@/hooks/useAutenticacao'
+import { useCurtida } from '@/hooks/useCurtidas'
+import { usePublicacoes } from '@/hooks/usePublicacoes'
+import { useSalvo } from '@/hooks/useSalvos'
 
 interface PostProps {
     postId: string;

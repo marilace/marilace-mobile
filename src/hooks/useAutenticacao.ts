@@ -22,13 +22,16 @@ import {
   writeBatch,
   runTransaction,
 } from "firebase/firestore";
+
+import { AutenticacaoContexto } from "@/contexts/AutenticacaoContexto";
+
 import { autenticacao, banco } from "@/services/Firebase";
 import { useContext } from "react";
 import { criarNotificacao } from "@/services/Notificacoes";
-import { AutenticacaoContexto } from "@/contexts/AutenticacaoContexto";
 import { GoogleSignin } from "@/services/GoogleConexao";
-import { enviarImagem, enviarFotoGoogle } from "@/services/uploadImagem";
 import { isSuccessResponse } from "@react-native-google-signin/google-signin";
+import { enviarImagem, enviarFotoGoogle } from "@/services/uploadImagem";
+
 import type { LinksPerfil } from "@/types/Usuario";
 
 let googleSignInEmAndamento = false;
@@ -137,7 +140,6 @@ export function useAutenticacao() {
 
     try {
       await GoogleSignin.hasPlayServices();
-
       const resultado = await GoogleSignin.signIn();
 
       if (!isSuccessResponse(resultado)) {
@@ -345,17 +347,17 @@ export function useAutenticacao() {
     return retorno;
   };
 
-    const atualizarBanner = async (uri: string): Promise<string> => {
-        let retorno = 'sucesso'
-        try {
-            if (!usuario) throw new Error('Usuário não autenticado.')
-            const bannerURL = await enviarImagem(uri)
-            await updateDoc(doc(banco, 'users', usuario.uid), { bannerURL })
-        } catch (error) {
-            retorno = `Erro ao atualizar banner! (${error})`
-        }
-        return retorno
+  const atualizarBanner = async (uri: string): Promise<string> => {
+    let retorno = "sucesso";
+    try {
+      if (!usuario) throw new Error("Usuário não autenticado.");
+      const bannerURL = await enviarImagem(uri);
+      await updateDoc(doc(banco, "users", usuario.uid), { bannerURL });
+    } catch (error) {
+      retorno = `Erro ao atualizar banner! (${error})`;
     }
+    return retorno;
+  };
 
   const alterarUsername = async (novoUsername: string): Promise<string> => {
     let retorno = "sucesso";
@@ -380,16 +382,16 @@ export function useAutenticacao() {
     return retorno;
   };
 
-    const atualizarLinks = async (links: LinksPerfil): Promise<string> => {
-        let retorno = 'sucesso'
-        try {
-            if (!usuario) throw new Error('Usuário não autenticado.')
-            await updateDoc(doc(banco, 'users', usuario.uid), { links })
-        } catch (error) {
-            retorno = `Erro ao atualizar links! (${error})`
-        }
-        return retorno
+  const atualizarLinks = async (links: LinksPerfil): Promise<string> => {
+    let retorno = "sucesso";
+    try {
+      if (!usuario) throw new Error("Usuário não autenticado.");
+      await updateDoc(doc(banco, "users", usuario.uid), { links });
+    } catch (error) {
+      retorno = `Erro ao atualizar links! (${error})`;
     }
+    return retorno;
+  };
 
   const recuperarSenha = async (email: string): Promise<string> => {
     let retorno = "Sucesso!";

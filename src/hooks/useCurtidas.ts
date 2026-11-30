@@ -9,9 +9,11 @@ import {
     serverTimestamp,
     onSnapshot
 } from 'firebase/firestore'
+
+import { useAutenticacao } from '@/hooks/useAutenticacao'
+
 import { banco } from '@/services/Firebase'
-import { useAutenticacao } from './useAutenticacao'
-import { criarNotificacao } from '../services/Notificacoes'
+import { criarNotificacao } from '@/services/Notificacoes'
 
 export function useCurtida(postId: string, authorId: string) {
     const { usuario } = useAutenticacao()

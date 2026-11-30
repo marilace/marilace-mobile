@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native'
+
 import { Fontes } from '@/constants/Fontes'
 import { EMBLEMAS_DISPONIVEIS } from '@/constants/Emblemas'
 

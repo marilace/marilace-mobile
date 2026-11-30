@@ -1,4 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native'
+import { 
+    Pressable, 
+    StyleSheet, 
+    View 
+} from 'react-native'
+
 import { Cores } from '@/constants/Cores'
 
 interface ToggleSwitchProps {

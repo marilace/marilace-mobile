@@ -6,8 +6,10 @@ import {
     serverTimestamp, 
     writeBatch 
 } from 'firebase/firestore'
-import { banco } from '@/services/Firebase'
+
 import { useAutenticacao } from '@/hooks/useAutenticacao'
+
+import { banco } from '@/services/Firebase'
 import { criarNotificacao } from '@/services/Notificacoes'
 
 export function useSeguir(perfilUid: string | undefined) {

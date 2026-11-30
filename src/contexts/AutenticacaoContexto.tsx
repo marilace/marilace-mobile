@@ -4,11 +4,12 @@ import {
     useEffect, 
     ReactNode
 } from "react";
-import AsyncStorage from '@react-native-async-storage/async-storage'
-import { type UsuarioTipo } from "@/types/Usuario";
-import { autenticacao, banco } from "@/services/Firebase";
 import { onAuthStateChanged } from "@firebase/auth";
 import { doc, onSnapshot } from "firebase/firestore";
+import AsyncStorage from '@react-native-async-storage/async-storage'
+import { autenticacao, banco } from "@/services/Firebase";
+
+import { type UsuarioTipo } from "@/types/Usuario";
 
 interface AutenticacaoContextoObjeto{
     usuario: UsuarioTipo | null

@@ -7,13 +7,17 @@ import {
     useWindowDimensions,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+
+import { IconChevronRight } from '@tabler/icons-react-native'
+
 import { Chip } from '@/components/misc/Chip'
 import { ArtigoBlog } from '@/components/post/ArtigoBlog'
 import { TelaCarregamento } from '@/components/misc/TelaCarregamento'
-import { useArtigos } from '@/hooks/useArtigos'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { IconChevronRight } from '@tabler/icons-react-native'
+
+import { useArtigos } from '@/hooks/useArtigos'
 
 const logoComp = require('@/assets/images/logoCompacta.png')
 const telefone = require('@/assets/images/telefone.png')

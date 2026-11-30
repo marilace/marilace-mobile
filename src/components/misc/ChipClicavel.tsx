@@ -5,6 +5,7 @@ import {
     View, 
     Image
 } from 'react-native'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
 
@@ -69,23 +70,19 @@ const styles = StyleSheet.create({
         borderWidth: 3,
         borderColor: Cores.cinza,
     },
-
     ativo: {
         borderColor: Cores.preto,
         transform: [{ translateY: -1 }],
     },
-
     pressionado: {
         opacity: 0.7,
     },
-
     texto: {
         fontFamily: Fontes.base,
         fontSize: 16,
         fontWeight: '700',
         color: Cores.cinza,
     },
-
     textoAtivo: {
         color: Cores.preto,
     },

@@ -9,8 +9,11 @@ import {
     updateDoc, 
     writeBatch,
 } from 'firebase/firestore'
-import { banco } from '@/services/Firebase'
+
 import { useAutenticacao } from '@/hooks/useAutenticacao'
+
+import { banco } from '@/services/Firebase'
+
 import type { NotificacaoTipo } from '@/types/Notificacao'
 
 export function useNotificacoes() {

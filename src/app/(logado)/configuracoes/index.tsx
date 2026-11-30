@@ -9,11 +9,23 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import { router } from 'expo-router'
+
+import { 
+    IconChevronRight, 
+    IconUser, 
+    IconAccessible, 
+    IconUserCog, 
+    IconBell, 
+    IconShieldLock, 
+    IconHelp 
+} from '@tabler/icons-react-native'
+
+import { CabecalhoTela } from '@/components/misc/CabecalhoTela'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { CabecalhoTela } from '@/components/misc/CabecalhoTela'
+
 import { useAutenticacao } from '@/hooks/useAutenticacao'
-import { IconChevronRight, IconUser, IconAccessible, IconUserCog, IconBell, IconShieldLock, IconHelp } from '@tabler/icons-react-native'
 
 const SECOES = [
     { rota: 'acessibilidade', icone: 'universal-access', titulo: 'Acessibilidade', descricao: 'Personalize o MariLace do seu jeito' },

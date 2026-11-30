@@ -5,9 +5,11 @@ import {
     Text, 
     View 
 } from 'react-native'
+
+import { IconPencil, IconTrash } from '@tabler/icons-react-native'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { IconPencil, IconTrash } from '@tabler/icons-react-native'
 
 type ModalAcoesPostagemProps = {
     aberto: boolean

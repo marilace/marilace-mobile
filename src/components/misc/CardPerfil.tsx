@@ -1,10 +1,24 @@
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native'
+import { 
+    View, 
+    Text, 
+    Image, 
+    TouchableOpacity, 
+    StyleSheet 
+} from 'react-native'
 import { router } from 'expo-router'
+
+import { 
+    IconUser, 
+    IconUserCheck, 
+    IconUserPlus 
+} from '@tabler/icons-react-native'
+
 import { Emblemas } from './Emblemas'
-import { useSeguir } from '@/hooks/useSeguir'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { IconUser, IconUserCheck, IconUserPlus } from '@tabler/icons-react-native'
+
+import { useSeguir } from '@/hooks/useSeguir'
 
 interface CardPerfilProps {
     uid: string
@@ -115,25 +129,21 @@ const styles = StyleSheet.create({
         gap: 8,
         width: '100%'
     },
-
     perfil: {
         flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
         gap: 8
     },
-
     info: {
         flex: 1,
         gap: 2
     },
-
     nomeLinha: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 4
     },
-
     nome: {
         fontFamily: Fontes.base,
         fontSize: Fontes.P,
@@ -141,19 +151,16 @@ const styles = StyleSheet.create({
         fontWeight: '500',
         flexShrink: 1
     },
-
     username: {
         fontFamily: Fontes.base,
         fontSize: Fontes.PP,
         color: Cores.cinza
     },
-
     badgeVerificado: {
         width: 16,
         height: 16,
         resizeMode: 'contain'
     },
-
     avatarDefault: {
         width: 40,
         height: 40,
@@ -163,13 +170,11 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center'
     },
-
     avatar: {
         width: 40,
         height: 40,
         borderRadius: 999
     },
-
     btnSeguir: {
         width: 36,
         height: 36,
@@ -181,13 +186,11 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         elevation: 3
     },
-
     ativo: {
         backgroundColor: Cores.cinza,
         transform: [{ translateY: 3 }],
         elevation: 0
     },
-
     desabilitado: {
         opacity: 0.5
     }

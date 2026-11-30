@@ -12,10 +12,13 @@ import {
     updateDoc,
     deleteDoc
 } from 'firebase/firestore'
+
+import { useAutenticacao } from '@/hooks/useAutenticacao'
+
 import { banco } from '@/services/Firebase'
 import { enviarImagem } from '@/services/uploadImagem'
+
 import { type PublicacaoTipo } from '@/types/Publicacao'
-import { useAutenticacao } from '@/hooks/useAutenticacao'
 
 export function usePublicacoes() {
     const { usuario } = useAutenticacao()

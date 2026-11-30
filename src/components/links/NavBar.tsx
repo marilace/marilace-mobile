@@ -1,8 +1,16 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Cores } from '@/constants/Cores'
 import { router, usePathname } from 'expo-router'
-import { IconClipboardSmile, IconHome, IconNews, IconPencilStar, IconSearch } from '@tabler/icons-react-native'
+
+import { 
+    IconClipboardSmile, 
+    IconHome, 
+    IconNews, 
+    IconPencilStar, 
+    IconSearch 
+} from '@tabler/icons-react-native'
+
+import { Cores } from '@/constants/Cores'
 
 export function NavBar() {
     const insets = useSafeAreaInsets()

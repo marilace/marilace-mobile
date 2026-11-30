@@ -6,13 +6,18 @@ import {
     ScrollView,
     StyleSheet,
 } from 'react-native'
+
+import { IconBriefcase } from '@tabler/icons-react-native'
+
 import { ChipClicavel } from '@/components/misc/ChipClicavel'
 import { CardOportunidade } from '@/components/misc/CardOportunidade'
-import { oportunidadesExemplo } from '@/utils/oportunidadesExemplo'
-import { type CategoriaOportunidade } from '@/types/Oportunidade'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { IconBriefcase } from '@tabler/icons-react-native'
+
+import { type CategoriaOportunidade } from '@/types/Oportunidade'
+
+import { oportunidadesExemplo } from '@/utils/oportunidadesExemplo'
 
 type Filtro = 'Todos' | CategoriaOportunidade
 
@@ -106,63 +111,53 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: Cores.branco,
     },
-
     conteudo: {
         padding: 20,
         paddingBottom: 35,
         gap: 22,
     },
-
     cabecalho: {
         gap: 10,
     },
-
     tituloContainer: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 10,
         fontFamily: Fontes.base,
     },
-
     titulo: {
         fontFamily: Fontes.base,
         fontSize: Fontes.GG,
         fontWeight: '600',
         color: Cores.primariaEscura,
     },
-
     subtitulo: {
         fontFamily: Fontes.base,
         fontSize: Fontes.P,
         lineHeight: 21,
         color: Cores.cinza,
     },
-
     filtros: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 8,
         paddingRight: 20,
     },
-
     lista: {
         gap: 16,
     },
-
     vazio: {
         alignItems: 'center',
         justifyContent: 'center',
         paddingVertical: 55,
         gap: 12,
     },
-
     textoVazio: {
         fontFamily: Fontes.base,
         fontSize: Fontes.P,
         color: Cores.cinza,
         textAlign: 'center',
     },
-
     subtextoVazio: {
         fontFamily: Fontes.base,
         fontSize: Fontes.PP,

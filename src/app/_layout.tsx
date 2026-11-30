@@ -1,13 +1,3 @@
-import { Cores } from "@/constants/Cores";
-import { Fontes } from "@/constants/Fontes";
-import { AutenticacaoProvider } from "@/contexts/AutenticacaoContexto";
-import { useAutenticacao } from "@/hooks/useAutenticacao";
-import {
-  autenticacao,
-  FirebaseError,
-  signInWithEmailAndPassword,
-} from "@/services/Firebase";
-
 import { useFonts } from "expo-font";
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -15,7 +5,14 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context"
+
+import { Cores } from "@/constants/Cores";
+import { Fontes } from "@/constants/Fontes";
+
 import { AcessibilidadeProvider } from "@/contexts/AcessibilidadeContexto";
+import { AutenticacaoProvider } from "@/contexts/AutenticacaoContexto";
+
+import { useAutenticacao } from "@/hooks/useAutenticacao";
 
 SplashScreen.preventAutoHideAsync();
 

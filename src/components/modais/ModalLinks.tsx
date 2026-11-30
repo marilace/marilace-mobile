@@ -13,9 +13,19 @@ import {
     Linking,
     ActivityIndicator,
 } from 'react-native'
+
+import { 
+    IconBrandGithub, 
+    IconBrandLinkedin, 
+    IconExternalLink, 
+    IconLink, 
+    IconMoodConfused, 
+    IconX 
+} from '@tabler/icons-react-native'
+
 import { useAutenticacao } from '@/hooks/useAutenticacao'
+
 import type { LinksPerfil, LinkLivre } from '@/types/Usuario'
-import { IconBrandGithub, IconBrandLinkedin, IconExternalLink, IconLink, IconMoodConfused, IconX } from '@tabler/icons-react-native'
 
 const PREFIXO_GITHUB = 'https://github.com/'
 const PREFIXO_LINKEDIN = 'https://www.linkedin.com/in/'

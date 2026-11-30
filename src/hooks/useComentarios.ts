@@ -13,9 +13,12 @@ import {
     orderBy, 
     onSnapshot
 } from 'firebase/firestore'
-import { banco } from '@/services/Firebase'
+
 import { useAutenticacao } from '@/hooks/useAutenticacao'
+
+import { banco } from '@/services/Firebase'
 import { criarNotificacao } from '@/services/Notificacoes'
+
 import { type ComentarioTipo, type ComentarioComRespostas } from '@/types/Comentario'
 
 export function useComentarios(postId: string | undefined) {

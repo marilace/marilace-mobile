@@ -10,6 +10,7 @@ import {
     onSnapshot
 } from 'firebase/firestore'
 import { banco } from '@/services/Firebase'
+
 import { type ArtigoTipo } from '@/types/Artigo'
 
 // busca todos os artigos do blog

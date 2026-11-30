@@ -14,13 +14,29 @@ import {
     View,
 } from 'react-native'
 import { router } from 'expo-router'
+
+import { 
+    IconArrowBackUp, 
+    IconMessage, 
+    IconSend, 
+    IconStar, 
+    IconUser, 
+    IconX 
+} from '@tabler/icons-react-native'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { useComentarios, useCriarComentario, useCurtidaComentario } from '@/hooks/useComentarios'
+
+import { 
+    useComentarios, 
+    useCriarComentario, 
+    useCurtidaComentario 
+} from '@/hooks/useComentarios'
 import { useAutenticacao } from '@/hooks/useAutenticacao'
-import { formatarTempo } from '@/utils/formatarTempo'
+
 import type { ComentarioTipo, ComentarioComRespostas } from '@/types/Comentario'
-import { IconArrowBackUp, IconMessage, IconSend, IconStar, IconUser, IconX } from '@tabler/icons-react-native'
+
+import { formatarTempo } from '@/utils/formatarTempo'
 
 type ModalComentariosProps = {
     aberto: boolean

@@ -1,3 +1,6 @@
+
+import { StatusBar } from 'expo-status-bar'
+import { router } from 'expo-router'
 import { useState } from 'react'
 import { 
     ActivityIndicator, 
@@ -9,15 +12,17 @@ import {
     Image 
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { StatusBar } from 'expo-status-bar'
+
+import { IconBell, IconUser } from '@tabler/icons-react-native'
+
 import { Post } from '@/components/post/Post'
+
+import { Cores } from '@/constants/Cores'
+
 import { useFeed } from '@/hooks/usePublicacoes'
 import { useAutenticacao } from '@/hooks/useAutenticacao'
+
 import { formatarTempo } from '@/utils/formatarTempo'
-import { Cores } from '@/constants/Cores'
-import { Fontes } from '@/constants/Fontes'
-import { router } from 'expo-router'
-import { IconBell, IconUser } from '@tabler/icons-react-native'
 
 export default function Forum() {
     const { usuario } = useAutenticacao()

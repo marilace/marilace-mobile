@@ -1,4 +1,10 @@
-import { IconBriefcase, IconSchool, IconAward, IconUsers, IconCalendarEvent } from '@tabler/icons-react-native'
+import { 
+    IconBriefcase, 
+    IconSchool, 
+    IconAward, 
+    IconUsers, 
+    IconCalendarEvent 
+} from '@tabler/icons-react-native'
 import { type OportunidadeTipo } from '@/types/Oportunidade'
 import { Cores } from '@/constants/Cores'
 

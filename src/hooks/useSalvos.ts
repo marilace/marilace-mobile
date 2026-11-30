@@ -10,11 +10,14 @@ import {
     onSnapshot,
     serverTimestamp
 } from 'firebase/firestore'
+
+import { useAutenticacao } from '@/hooks/useAutenticacao'
+
 import { banco } from '@/services/Firebase'
-import { useAutenticacao } from './useAutenticacao'
-import { type TipoSalvo, type ItemSalvo } from '../types/Salvo'
-import { type PublicacaoTipo } from '../types/Publicacao'
-import { type ArtigoTipo } from '../types/Artigo'
+
+import { type TipoSalvo, type ItemSalvo } from '@/types/Salvo'
+import { type PublicacaoTipo } from '@/types/Publicacao'
+import { type ArtigoTipo } from '@/types/Artigo'
 
 // observa e alterna se um post ou artigo específico está salvo pela usuária logada.
 export function useSalvo(itemId: string, tipo: TipoSalvo) {

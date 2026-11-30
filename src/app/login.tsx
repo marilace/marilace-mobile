@@ -1,10 +1,3 @@
-import { Botao } from "@/components/buttons/Botao";
-import { BtnGoogle } from "@/components/buttons/BtnGoogle";
-import { Cores } from "@/constants/Cores";
-import { Fontes } from "@/constants/Fontes";
-import { useAutenticacao } from "@/hooks/useAutenticacao";
-import { UsuarioTipo } from "@/types/Usuario";
-import { IconArrowNarrowLeft, IconUserPlus } from "@tabler/icons-react-native";
 import { router } from "expo-router";
 import { useRef, useState } from "react";
 import {
@@ -20,6 +13,18 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+import { IconArrowNarrowLeft, IconUserPlus } from "@tabler/icons-react-native";
+
+import { Botao } from "@/components/buttons/Botao";
+import { BtnGoogle } from "@/components/buttons/BtnGoogle";
+
+import { Cores } from "@/constants/Cores";
+import { Fontes } from "@/constants/Fontes";
+
+import { useAutenticacao } from "@/hooks/useAutenticacao";
+
+import { UsuarioTipo } from "@/types/Usuario";
 
 export default function Login() {
   const [usuario, setUsuario] = useState<UsuarioTipo>({

@@ -7,16 +7,16 @@ import {
     orderBy,
     query,
 } from 'firebase/firestore'
-
 import { banco } from '@/services/Firebase'
-import { formatarTexto } from '@/utils/formatarTexto'
-import { oportunidadesExemplo } from '@/utils/oportunidadesExemplo'
-import { artigosExemplo } from '@/utils/artigosExemplo'
 
 import { type UsuarioTipo } from '@/types/Usuario'
 import { type PublicacaoTipo } from '@/types/Publicacao'
 import { type ArtigoTipo } from '@/types/Artigo'
 import { type OportunidadeTipo } from '@/types/Oportunidade'
+
+import { formatarTexto } from '@/utils/formatarTexto'
+import { oportunidadesExemplo } from '@/utils/oportunidadesExemplo'
+import { artigosExemplo } from '@/utils/artigosExemplo'
 
 const TAMANHO_MINIMO = 2
 const VALIDADE_CACHE_MS = 60_000

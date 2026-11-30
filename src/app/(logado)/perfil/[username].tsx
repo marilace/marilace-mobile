@@ -1,3 +1,4 @@
+import { router } from 'expo-router'
 import { useState } from 'react'
 import {
     ActivityIndicator,
@@ -12,19 +13,31 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import { useLocalSearchParams } from 'expo-router'
+
+import { 
+    IconHelp, 
+    IconLink, 
+    IconMoodConfused, 
+    IconUser, 
+    IconUserCheck, 
+    IconUserEdit, 
+    IconUserPlus 
+} from '@tabler/icons-react-native'
+
+import { Post } from '@/components/post/Post'
+import { Emblemas } from '@/components/misc/Emblemas'
+import { ModalLinks } from '@/components/modais/ModalLinks'
+import { CabecalhoTela } from '@/components/misc/CabecalhoTela'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+
 import { usePerfil } from '@/hooks/usePerfil'
 import { usePublicacoesDoUsuario } from '@/hooks/usePublicacoes'
 import { useAutenticacao } from '@/hooks/useAutenticacao'
 import { useSeguir } from '@/hooks/useSeguir'
+
 import { formatarTempo } from '@/utils/formatarTempo'
-import { Post } from '@/components/post/Post'
-import { Emblemas } from '@/components/misc/Emblemas'
-import { router } from 'expo-router'
-import { ModalLinks } from '@/components/modais/ModalLinks'
-import { CabecalhoTela } from '@/components/misc/CabecalhoTela'
-import { IconHelp, IconLink, IconMoodConfused, IconUser, IconUserCheck, IconUserEdit, IconUserPlus } from '@tabler/icons-react-native'
 
 const FUNDO_PADRAO = 'https://i.imgur.com/6vAOHB9.png'
 

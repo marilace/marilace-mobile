@@ -15,11 +15,18 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import { router } from 'expo-router'
 import * as ImagePicker from 'expo-image-picker'
+
+import { 
+    IconPhoto, 
+    IconUser, 
+    IconX 
+} from '@tabler/icons-react-native'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+
 import { useAutenticacao } from '@/hooks/useAutenticacao'
 import { usePublicacoes } from '@/hooks/usePublicacoes'
-import { IconPhoto, IconUser, IconX } from '@tabler/icons-react-native'
 
 export default function NovoPost() {
     const { usuario } = useAutenticacao()

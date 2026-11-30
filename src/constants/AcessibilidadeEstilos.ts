@@ -1,7 +1,7 @@
 
 import { StyleSheet } from 'react-native'
-import { useAcessibilidade } from '@/contexts/AcessibilidadeContexto'
 import { Cores } from '@/constants/Cores'
+import { useAcessibilidade } from '@/contexts/AcessibilidadeContexto'
 
 const CORES_ESCURO = {
     branco: '#1c1a22',

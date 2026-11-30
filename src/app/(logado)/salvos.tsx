@@ -10,14 +10,20 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import { router } from 'expo-router'
-import { Cores } from '@/constants/Cores'
-import { Fontes } from '@/constants/Fontes'
-import { useItensSalvos } from '@/hooks/useSalvos'
+
+import { IconArrowNarrowLeft, IconBookmark } from '@tabler/icons-react-native'
+
 import { Post } from '@/components/post/Post'
 import { ArtigoBlog } from '@/components/post/ArtigoBlog'
-import { formatarTempo } from '@/utils/formatarTempo'
+
+import { Cores } from '@/constants/Cores'
+import { Fontes } from '@/constants/Fontes'
+
+import { useItensSalvos } from '@/hooks/useSalvos'
+
 import type { ItemSalvo } from '@/types/Salvo'
-import { IconArrowNarrowLeft, IconBookmark } from '@tabler/icons-react-native'
+
+import { formatarTempo } from '@/utils/formatarTempo'
 
 type Filtro = 'todos' | 'post' | 'artigo'
 

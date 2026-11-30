@@ -4,6 +4,7 @@ import {
     Text, 
     View 
 } from 'react-native'
+
 import {
     IconHeart,
     IconUserPlus,
@@ -11,9 +12,12 @@ import {
     IconAt,
     IconMoodSmileBeam
 } from '@tabler/icons-react-native'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+
 import type { NotificacaoTipo, TipoNotificacao } from '@/types/Notificacao'
+
 import { formatarTempo } from '@/utils/formatarTempo'
 
 

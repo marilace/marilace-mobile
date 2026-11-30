@@ -10,12 +10,17 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import { router } from 'expo-router'
+
+import { IconArrowNarrowLeft } from '@tabler/icons-react-native';
+
+import { ItemNotificacao } from '@/components/misc/ItemNotificacao'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+
 import { useNotificacoes } from '@/hooks/useNotificacoes'
-import { ItemNotificacao } from '@/components/misc/ItemNotificacao'
+
 import type { TipoNotificacao } from '@/types/Notificacao'
-import { IconArrowNarrowLeft } from '@tabler/icons-react-native';
 
 const filtros: { texto: string; tipo: TipoNotificacao | 'tudo' }[] = [
     { texto: 'Tudo', tipo: 'tudo' },
@@ -165,7 +170,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         gap: 8,
     },
-
     chip: {
         paddingVertical: 6,
         paddingHorizontal: 16,

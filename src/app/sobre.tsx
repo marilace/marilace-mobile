@@ -10,9 +10,16 @@ import {
     Linking,
 } from 'react-native'
 import { router } from 'expo-router'
+
+import { 
+    IconBrandGithub, 
+    IconBrandInstagram, 
+    IconBrandLinkedin, 
+    IconArrowNarrowLeft 
+} from '@tabler/icons-react-native'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconArrowNarrowLeft } from '@tabler/icons-react-native'
 
 const equipe = 'https://i.imgur.com/DF0I82T.jpeg'
 const ana = 'https://i.imgur.com/6lcZcHJ.jpeg'

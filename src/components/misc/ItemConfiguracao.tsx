@@ -1,6 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native'
 import type { ReactNode, ComponentType } from 'react'
+
 import type { IconProps } from '@tabler/icons-react-native'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
 
@@ -49,7 +51,9 @@ const styles = StyleSheet.create({
         alignItems: 'flex-start',
         justifyContent: 'center',
     },
-    textos: { flex: 1 },
+    textos: {
+        flex: 1 
+    },
     titulo: {
         fontFamily: Fontes.base,
         fontSize: Fontes.P,
@@ -62,5 +66,7 @@ const styles = StyleSheet.create({
         color: Cores.cinza,
         marginTop: 2,
     },
-    controle: { flexShrink: 0 },
+    controle: { 
+        flexShrink: 0 
+    },
 })

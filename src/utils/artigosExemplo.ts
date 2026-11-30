@@ -1,10 +1,7 @@
 import { type ArtigoTipo } from '../types/Artigo'
 
 // Artigos estáticos de exemplo, exibidos apenas quando a coleção "artigos"
-// do Firestore ainda está vazia (ex.: ambiente de desenvolvimento sem dados
-// cadastrados). Servem para demonstrar o layout do blog no TCC. Assim que
-// existirem artigos reais no banco, useArtigos() passa a retorná-los e essa
-// lista deixa de ser usada automaticamente.
+// do Firestore ainda está vazia.
 export const artigosExemplo: ArtigoTipo[] = [
     {
         id: 'exemplo-1',

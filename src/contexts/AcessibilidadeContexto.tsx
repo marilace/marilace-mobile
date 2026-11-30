@@ -1,5 +1,10 @@
-
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { 
+    createContext, 
+    useContext, 
+    useEffect, 
+    useState, 
+    type ReactNode 
+} from 'react'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 export type TamanhoFonte = 'normal' | 'grande' | 'extra-grande'

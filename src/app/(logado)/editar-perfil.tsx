@@ -15,12 +15,18 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { router } from 'expo-router'
 import * as ImagePicker from 'expo-image-picker'
+
+import { 
+    IconAt, 
+    IconCamera, 
+    IconUser 
+} from '@tabler/icons-react-native'
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
 import { EMBLEMAS_DISPONIVEIS } from '@/constants/Emblemas'
-import { useAutenticacao } from '@/hooks/useAutenticacao'
-import { IconAt, IconCamera, IconUser } from '@tabler/icons-react-native'
 
+import { useAutenticacao } from '@/hooks/useAutenticacao'
 
 export default function EditarPerfil() {
     const { usuario, atualizarPerfil, atualizarFotoPerfil, atualizarBanner, alterarUsername } = useAutenticacao()

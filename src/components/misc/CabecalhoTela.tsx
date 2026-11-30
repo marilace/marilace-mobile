@@ -5,9 +5,11 @@ import {
     View
 } from 'react-native'
 import { router } from 'expo-router'
+
+import { IconArrowNarrowLeft } from '@tabler/icons-react-native';
+
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { IconArrowNarrowLeft } from '@tabler/icons-react-native';
 
 export function CabecalhoTela({ titulo }: { titulo: string }) {
     return (
