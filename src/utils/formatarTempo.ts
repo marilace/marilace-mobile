@@ -23,7 +23,9 @@ export function formatarTempo(timestamp: Timestamp | null | undefined): string {
     if (diferencaSemanas < 4) return `há ${diferencaSemanas}sem`
 
     const diferencaMeses = Math.floor(diferencaDias / 30)
-    if (diferencaMeses < 12) return `há ${diferencaMeses}mês${diferencaMeses > 1 ? 'es' : ''}`
+    if (diferencaMeses < 12) {
+        return `há ${diferencaMeses} ${diferencaMeses > 1 ? 'meses' : 'mês'}`
+    }
 
     const diferencaAnos = Math.floor(diferencaDias / 365)
     return `há ${diferencaAnos}ano${diferencaAnos > 1 ? 's' : ''}`
