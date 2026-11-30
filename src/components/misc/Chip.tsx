@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
         paddingVertical: 6,
         paddingHorizontal: 12,
         borderRadius: 999,
-        borderWidth: 3,
+        borderWidth: 2,
         borderColor: Cores.preto,
     },
 
@@ -58,8 +58,8 @@ const styles = StyleSheet.create({
     },
 
     estrela: {
-        width: 12,
-        height: 12,
+        width: 8,
+        height: 8,
         tintColor: Cores.preto,
     },
 })
