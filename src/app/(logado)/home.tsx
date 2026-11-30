@@ -7,7 +7,6 @@ import {
     FlatList, 
     Pressable, 
     StyleSheet, 
-    Text, 
     View, 
     Image 
 } from 'react-native'

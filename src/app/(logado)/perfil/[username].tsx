@@ -5,7 +5,6 @@ import {
     FlatList,
     Image,
     Pressable,
-    ScrollView,
     StyleSheet,
     Text,
     View,
@@ -34,7 +33,6 @@ import { Fontes } from '@/constants/Fontes'
 
 import { usePerfil } from '@/hooks/usePerfil'
 import { usePublicacoesDoUsuario } from '@/hooks/usePublicacoes'
-import { useAutenticacao } from '@/hooks/useAutenticacao'
 import { useSeguir } from '@/hooks/useSeguir'
 
 import { formatarTempo } from '@/utils/formatarTempo'

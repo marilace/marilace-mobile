@@ -1,8 +1,7 @@
 import { 
     Pressable, 
     StyleSheet, 
-    Text, 
-    View, 
+    Text,  
     Image
 } from 'react-native'
 

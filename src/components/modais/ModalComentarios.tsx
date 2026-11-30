@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import {
     ActivityIndicator, 
     FlatList, 
@@ -7,7 +7,6 @@ import {
     Modal,
     Platform, 
     Pressable, 
-    ScrollView,
     StyleSheet, 
     Text, 
     TextInput, 

@@ -16,7 +16,7 @@ import {
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
 
-import type { NotificacaoTipo, TipoNotificacao } from '@/types/Notificacao'
+import type { NotificacaoTipo } from '@/types/Notificacao'
 
 import { formatarTempo } from '@/utils/formatarTempo'
 

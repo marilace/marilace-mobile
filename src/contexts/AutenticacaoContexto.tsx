@@ -6,7 +6,6 @@ import {
 } from "react";
 import { onAuthStateChanged } from "@firebase/auth";
 import { doc, onSnapshot } from "firebase/firestore";
-import AsyncStorage from '@react-native-async-storage/async-storage'
 import { autenticacao, banco } from "@/services/Firebase";
 
 import { type UsuarioTipo } from "@/types/Usuario";
