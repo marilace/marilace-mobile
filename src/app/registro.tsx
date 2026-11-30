@@ -4,7 +4,7 @@ import { Cores } from "@/constants/Cores";
 import { Fontes } from "@/constants/Fontes";
 import { useAutenticacao } from "@/hooks/useAutenticacao";
 import { UsuarioTipo } from "@/types/Usuario";
-import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid";
+import { IconArrowNarrowLeft, IconUserPlus } from "@tabler/icons-react-native";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
@@ -75,8 +75,7 @@ export default function Registro() {
       <StatusBar barStyle="dark-content" />
 
       <Pressable style={styles.cabecalho} onPress={voltar}>
-        <FontAwesomeFreeSolid
-        name="arrow-left"
+        <IconArrowNarrowLeft
         color={Cores.branco}
         size={24}
         style={styles.voltar}
@@ -155,8 +154,7 @@ export default function Registro() {
             <BtnGoogle />
 
             <Pressable onPress={abrirLogin} style={styles.link}>
-              <FontAwesomeFreeSolid
-              name="user-plus"
+              <IconUserPlus
               color={Cores.branco}
               />
               <Text style={styles.textoLink}>

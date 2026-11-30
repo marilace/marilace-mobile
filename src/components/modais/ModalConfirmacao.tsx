@@ -6,7 +6,7 @@ import {
     View } from 'react-native'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
+import { IconAlertTriangle } from '@tabler/icons-react-native';
 
 type ModalConfirmacaoProps = {
     aberto: boolean;
@@ -34,7 +34,7 @@ export function ModalConfirmacao({
             <Pressable style={styles.overlay} onPress={cancelar} />
 
             <View style={styles.modal}>
-                <FontAwesomeFreeSolid name="triangle-exclamation" size={48} color={Cores.rosa} />
+                <IconAlertTriangle size={48} color={Cores.rosa} />
 
                 <Text style={styles.titulo}>{titulo}</Text>
                 <Text style={styles.mensagem}>{mensagem}</Text>

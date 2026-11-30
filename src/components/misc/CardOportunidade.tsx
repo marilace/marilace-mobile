@@ -1,11 +1,11 @@
 
 import { View, Text, TouchableOpacity, StyleSheet, Linking } from 'react-native'
-import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid";
 import { Chip } from '@/components/misc/Chip'
 import { type OportunidadeTipo } from '@/types/Oportunidade'
 import { ICONE_CATEGORIA, COR_CATEGORIA } from '@/utils/categoriasOportunidade'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+import { IconClock, IconMapPin } from '@tabler/icons-react-native'
 
 interface CardOportunidadeProps {
     oportunidade: OportunidadeTipo
@@ -13,7 +13,7 @@ interface CardOportunidadeProps {
 
 export function CardOportunidade({ oportunidade }: CardOportunidadeProps) {
     const cor = COR_CATEGORIA[oportunidade.categoria]
-    const icone = ICONE_CATEGORIA[oportunidade.categoria]
+    const Icone = ICONE_CATEGORIA[oportunidade.categoria]
 
     const abrirLink = () => {
         if (oportunidade.link && oportunidade.link !== '#') {
@@ -25,8 +25,7 @@ export function CardOportunidade({ oportunidade }: CardOportunidadeProps) {
         <View style={styles.card}>
             <View style={styles.topo}>
                 <View style={[styles.iconeCategoria, { backgroundColor: cor }]}>
-                    <FontAwesomeFreeSolid
-                        name={icone}
+                    <Icone
                         size={20}
                         color={Cores.preto}
                     />
@@ -59,8 +58,7 @@ export function CardOportunidade({ oportunidade }: CardOportunidadeProps) {
 
             <View style={styles.informacoes}>
                 <View style={styles.infoItem}>
-                    <FontAwesomeFreeSolid
-                        name="location-dot"
+                    <IconMapPin
                         size={13}
                         color={Cores.cinza}
                     />
@@ -73,8 +71,7 @@ export function CardOportunidade({ oportunidade }: CardOportunidadeProps) {
 
                 {oportunidade.prazo && (
                     <View style={styles.infoItem}>
-                        <FontAwesomeFreeSolid
-                            name="clock"
+                        <IconClock
                             size={13}
                             color={Cores.cinza}
                         />
@@ -92,12 +89,6 @@ export function CardOportunidade({ oportunidade }: CardOportunidadeProps) {
                 activeOpacity={0.8}
             >
                 <Text style={styles.textoBotao}>Saiba mais</Text>
-
-                <FontAwesomeFreeSolid
-                    name="arrow-up-right-from-square"
-                    size={13}
-                    color={Cores.preto}
-                />
             </TouchableOpacity>
         </View>
     )

@@ -12,8 +12,8 @@ import { router } from 'expo-router'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
 import { CabecalhoTela } from '@/components/misc/CabecalhoTela'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import { useAutenticacao } from '@/hooks/useAutenticacao'
+import { IconChevronRight, IconUser, IconAccessible, IconUserCog, IconBell, IconShieldLock, IconHelp } from '@tabler/icons-react-native'
 
 const SECOES = [
     { rota: 'acessibilidade', icone: 'universal-access', titulo: 'Acessibilidade', descricao: 'Personalize o MariLace do seu jeito' },
@@ -26,6 +26,11 @@ const SECOES = [
 export default function ConfiguracoesIndex() {
     const { usuario } = useAutenticacao()
     const abrirPerfil = () => router.push(`/perfil/${usuario?.username}`)
+    const abrirConfigAcessibilidade = () => router.push('/(logado)/configuracoes/acessibilidade')
+    const abrirConfigConta = () => router.push('/(logado)/configuracoes/conta')
+    const abrirConfigNotificacoes = () => router.push('/(logado)/configuracoes/notificacoes')
+    const abrirConfigPrivacidade = () => router.push('/(logado)/configuracoes/privacidade')
+    const abrirConfigSobre = () => router.push('/(logado)/configuracoes/sobre')
 
     return (
         <SafeAreaView style={styles.tela}>
@@ -39,8 +44,7 @@ export default function ConfiguracoesIndex() {
                             style={styles.fotoPerfil}
                         />
                     ) : (
-                        <FontAwesomeFreeSolid
-                            name="user"
+                        <IconUser
                             size={24}
                             color={Cores.primaria}
                         />
@@ -56,33 +60,80 @@ export default function ConfiguracoesIndex() {
                     </Text>
                 </View>
 
-                <FontAwesomeFreeSolid
-                    name="chevron-right"
+                <IconChevronRight
                     size={14}
                     color={Cores.cinza}
                 />
             </Pressable>
-            <FlatList
-            data={SECOES}
-            keyExtractor={(item) => item.rota}
-            contentContainerStyle={styles.lista}
-            ItemSeparatorComponent={() => <View style={styles.separador} />}
-            renderItem={({ item }) => (
+
+            <View style={styles.lista}>
+
                 <Pressable
                 style={styles.item}
-                onPress={() => router.push(`/(logado)/configuracoes/${item.rota}`)}
+                onPress={abrirConfigAcessibilidade}
                 >
                     <View style={styles.iconWrapper}>
-                        <FontAwesomeFreeSolid name={item.icone} size={18} color={Cores.branco} />
+                        <IconAccessible size={18} color={Cores.preto} />
                     </View>
                     <View style={styles.textos}>
-                        <Text style={styles.itemTitulo}>{item.titulo}</Text>
-                        <Text style={styles.itemDescricao}>{item.descricao}</Text>
+                        <Text style={styles.itemTitulo}>Acessibilidade</Text>
                     </View>
-                    <FontAwesomeFreeSolid name="chevron-right" size={14} color={Cores.cinza} />
+                    <IconChevronRight size={14} color={Cores.cinza} />
                 </Pressable>
-            )}
-            />
+
+                <Pressable
+                style={styles.item}
+                onPress={abrirConfigConta}
+                >
+                    <View style={styles.iconWrapper}>
+                        <IconUserCog size={18} color={Cores.preto} />
+                    </View>
+                    <View style={styles.textos}>
+                        <Text style={styles.itemTitulo}>Conta</Text>
+                    </View>
+                    <IconChevronRight size={14} color={Cores.cinza} />
+                </Pressable>
+
+                <Pressable
+                style={styles.item}
+                onPress={abrirConfigNotificacoes}
+                >
+                    <View style={styles.iconWrapper}>
+                        <IconBell size={18} color={Cores.preto} />
+                    </View>
+                    <View style={styles.textos}>
+                        <Text style={styles.itemTitulo}>Notificações</Text>
+                    </View>
+                    <IconChevronRight size={14} color={Cores.cinza} />
+                </Pressable>
+
+                <Pressable
+                style={styles.item}
+                onPress={abrirConfigPrivacidade}
+                >
+                    <View style={styles.iconWrapper}>
+                        <IconShieldLock size={18} color={Cores.preto} />
+                    </View>
+                    <View style={styles.textos}>
+                        <Text style={styles.itemTitulo}>Privacidade</Text>
+                    </View>
+                    <IconChevronRight size={14} color={Cores.cinza} />
+                </Pressable>
+
+                <Pressable
+                style={styles.item}
+                onPress={abrirConfigSobre}
+                >
+                    <View style={styles.iconWrapper}>
+                        <IconHelp size={18} color={Cores.preto} />
+                    </View>
+                    <View style={styles.textos}>
+                        <Text style={styles.itemTitulo}>Sobre</Text>
+                    </View>
+                    <IconChevronRight size={14} color={Cores.cinza} />
+                </Pressable>
+            </View>
+
         </SafeAreaView>
     )
 }
@@ -178,7 +229,6 @@ const styles = StyleSheet.create({
         borderRadius: 999,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: Cores.primaria,
     },
     textos: { 
         flex: 1
@@ -188,11 +238,5 @@ const styles = StyleSheet.create({
         fontSize: Fontes.P, 
         fontWeight: '600', 
         color: Cores.preto 
-    },
-    itemDescricao: { 
-        fontFamily: Fontes.base, 
-        fontSize: Fontes.PP, 
-        color: Cores.cinza, 
-        marginTop: 2 
     },
 })

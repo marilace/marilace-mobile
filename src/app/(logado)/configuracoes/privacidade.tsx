@@ -7,6 +7,7 @@ import { ItemConfiguracao } from '@/components/misc/ItemConfiguracao'
 import { ToggleSwitch } from '@/components/buttons/ToggleSwitch'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+import { IconEye, IconMail, IconMessage } from '@tabler/icons-react-native'
 
 export default function ConfigPrivacidade() {
     const [perfilPublico, setPerfilPublico] = useState(true)
@@ -20,15 +21,15 @@ export default function ConfigPrivacidade() {
 
             <ScrollView contentContainerStyle={configStyles.conteudo}>
 
-                <ItemConfiguracao icone="eye" titulo="Perfil público" descricao="Qualquer pessoa pode ver o seu perfil">
+                <ItemConfiguracao icone={IconEye} titulo="Perfil público" descricao="Qualquer pessoa pode ver o seu perfil">
                     <ToggleSwitch ativo={perfilPublico} onChange={() => setPerfilPublico((v) => !v)} label="Perfil público" />
                 </ItemConfiguracao>
 
-                <ItemConfiguracao icone="envelope" titulo="Mostrar e-mail no perfil" descricao="Exibe seu e-mail para outras usuárias">
+                <ItemConfiguracao icone={IconMail} titulo="Mostrar e-mail no perfil" descricao="Exibe seu e-mail para outras usuárias">
                     <ToggleSwitch ativo={mostrarEmail} onChange={() => setMostrarEmail((v) => !v)} label="Mostrar e-mail no perfil" />
                 </ItemConfiguracao>
 
-                <ItemConfiguracao icone="comment" titulo="Permitir mensagens" descricao="Outras usuárias podem te enviar mensagens">
+                <ItemConfiguracao icone={IconMessage} titulo="Permitir mensagens" descricao="Outras usuárias podem te enviar mensagens">
                     <ToggleSwitch ativo={permitirMensagens} onChange={() => setPermitirMensagens((v) => !v)} label="Permitir mensagens diretas" />
                 </ItemConfiguracao>
 

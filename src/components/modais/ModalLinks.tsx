@@ -13,9 +13,9 @@ import {
     Linking,
     ActivityIndicator,
 } from 'react-native'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import { useAutenticacao } from '@/hooks/useAutenticacao'
 import type { LinksPerfil, LinkLivre } from '@/types/Usuario'
+import { IconBrandGithub, IconBrandLinkedin, IconExternalLink, IconLink, IconMoodConfused, IconX } from '@tabler/icons-react-native'
 
 const PREFIXO_GITHUB = 'https://github.com/'
 const PREFIXO_LINKEDIN = 'https://www.linkedin.com/in/'
@@ -229,7 +229,7 @@ export function ModalLinks({
                             style={styles.btnFechar}
                             accessibilityLabel="Fechar"
                         >
-                            <FontAwesomeFreeSolid name="times" size={20} color={Cores.preto} />
+                            <IconX size={20} color={Cores.preto} />
                         </Pressable>
                     </View>
 
@@ -243,7 +243,7 @@ export function ModalLinks({
                                 <View style={styles.formulario}>
                                     <View style={styles.campo}>
                                         <View style={styles.label}>
-                                            <FontAwesomeFreeSolid name="link" size={20} color={Cores.preto} />
+                                            <IconLink size={20} color={Cores.preto} />
                                             <Text style={styles.labelTexto}>
                                                 GitHub
                                             </Text>
@@ -264,7 +264,7 @@ export function ModalLinks({
 
                                     <View style={styles.campo}>
                                         <View style={styles.label}>
-                                            <FontAwesomeFreeSolid name="link" size={20} color={Cores.preto} />
+                                            <IconLink size={20} color={Cores.preto} />
                                             <Text style={styles.labelTexto}>
                                                 LinkedIn
                                             </Text>
@@ -379,7 +379,7 @@ export function ModalLinks({
                         </>
                     ) : itensVisiveis.length === 0 ? (
                         <View style={styles.vazio}>
-                            <FontAwesomeFreeSolid name="face-frown" size={20} color={Cores.preto} />
+                            <IconMoodConfused size={20} color={Cores.preto} />
 
                             <Text style={styles.textoVazio}>
                                 Poxa! Parece que não tem links aqui.
@@ -400,11 +400,11 @@ export function ModalLinks({
                                     ]}
                                 >
                                     {item.tipo === 'github' ? (
-                                        <FontAwesomeFreeSolid name="link" size={20} color={Cores.preto} />
+                                        <IconBrandGithub size={20} color={Cores.preto} />
                                     ) : item.tipo === 'linkedin' ? (
-                                        <FontAwesomeFreeSolid name="link" size={20} color={Cores.preto} />
+                                        <IconBrandLinkedin size={20} color={Cores.preto} />
                                     ) : (
-                                        <FontAwesomeFreeSolid name="link" size={20} color={Cores.preto} />
+                                        <IconLink size={20} color={Cores.preto} />
                                     )}
 
                                     <Text
@@ -414,7 +414,7 @@ export function ModalLinks({
                                         {item.titulo}
                                     </Text>
 
-                                    <FontAwesomeFreeSolid name="external-link" size={19} color={Cores.cinza} />
+                                    <IconExternalLink size={19} color={Cores.cinza} />
                                 </Pressable>
                             ))}
                         </ScrollView>

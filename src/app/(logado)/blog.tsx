@@ -13,7 +13,7 @@ import { TelaCarregamento } from '@/components/misc/TelaCarregamento'
 import { useArtigos } from '@/hooks/useArtigos'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
+import { IconChevronRight } from '@tabler/icons-react-native'
 
 const logoComp = require('@/assets/images/logoCompacta.png')
 const telefone = require('@/assets/images/telefone.png')
@@ -83,8 +83,7 @@ export default function Blog() {
                                 </Text>
                             </Text>
 
-                            <FontAwesomeFreeSolid
-                            name='chevron-right'
+                            <IconChevronRight
                             size={24}
                             color={Cores.primaria}
                             />

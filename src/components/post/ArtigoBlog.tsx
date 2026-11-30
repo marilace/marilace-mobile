@@ -6,9 +6,9 @@ import {
     Text,
     View,
 } from 'react-native'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import { useSalvo } from '@/hooks/useSalvos'
 import { Cores } from '@/constants/Cores'
+import { IconBookmark, IconBookmarkFilled, IconStar, IconStarFilled } from '@tabler/icons-react-native'
 
 interface ArtigoBlogProps {
     id: string
@@ -63,15 +63,11 @@ export function ArtigoBlog({
                     accessibilityLabel="Salvar artigo"
                     accessibilityRole="button"
                     >
-                        <FontAwesomeFreeSolid
-                        name="bookmark"
-                        size={24}
-                        color={
-                            salvo
-                            ? Cores.primariaEscura
-                            : Cores.preto
-                        }
-                        />
+                        {salvo ? (
+                            <IconBookmarkFilled size={20} color={Cores.primariaEscura}/>
+                        ) : (
+                            <IconBookmark size={20} color={Cores.preto}/>
+                        )}
                     </Pressable>
 
                     <Pressable
@@ -83,15 +79,11 @@ export function ArtigoBlog({
                     accessibilityLabel="Favoritar artigo"
                     accessibilityRole="button"
                     >
-                        <FontAwesomeFreeSolid
-                        name="star"
-                        size={20}
-                        color={
-                            favorito
-                                ? Cores.primaria
-                                : Cores.preto
-                        }
-                        />
+                        {favorito ? (
+                            <IconStarFilled size={20} color={Cores.primaria}/>
+                        ) : (
+                            <IconStar size={20} color={Cores.preto}/>
+                        )}
                     </Pressable>
                 </View>
             </View>

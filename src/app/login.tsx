@@ -4,7 +4,7 @@ import { Cores } from "@/constants/Cores";
 import { Fontes } from "@/constants/Fontes";
 import { useAutenticacao } from "@/hooks/useAutenticacao";
 import { UsuarioTipo } from "@/types/Usuario";
-import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid";
+import { IconArrowNarrowLeft, IconUserPlus } from "@tabler/icons-react-native";
 import { router } from "expo-router";
 import { useRef, useState } from "react";
 import {
@@ -87,8 +87,7 @@ export default function Login() {
       <StatusBar barStyle="dark-content" />
 
       <Pressable style={styles.cabecalho} onPress={voltar}>
-        <FontAwesomeFreeSolid
-          name="arrow-left"
+        <IconArrowNarrowLeft
           color={Cores.branco}
           size={24}
           style={styles.voltar}
@@ -133,7 +132,7 @@ export default function Login() {
             <Botao texto="Entrar" onPress={verificarUsuario} />
             <BtnGoogle />
             <Pressable onPress={abrirRegistro} style={styles.link}>
-              <FontAwesomeFreeSolid name="user-plus" color={Cores.branco} />
+              <IconUserPlus color={Cores.branco} />
               <Text style={styles.textoLink}>
                 Não tem uma conta? Registre-se
               </Text>

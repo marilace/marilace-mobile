@@ -14,8 +14,8 @@ import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
 import { useNotificacoes } from '@/hooks/useNotificacoes'
 import { ItemNotificacao } from '@/components/misc/ItemNotificacao'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import type { TipoNotificacao } from '@/types/Notificacao'
+import { IconArrowNarrowLeft } from '@tabler/icons-react-native';
 
 const filtros: { texto: string; tipo: TipoNotificacao | 'tudo' }[] = [
     { texto: 'Tudo', tipo: 'tudo' },
@@ -45,7 +45,7 @@ export default function Notificacoes() {
 
             <View style={styles.cabecalho}>
                 <Pressable onPress={() => router.back()} hitSlop={10}>
-                    <FontAwesomeFreeSolid name="arrow-left" size={20} color={Cores.preto} />
+                    <IconArrowNarrowLeft size={20} color={Cores.preto} />
                 </Pressable>
                 <Text style={styles.titulo}>Notificações</Text>
                 <View style={styles.quantidade}>

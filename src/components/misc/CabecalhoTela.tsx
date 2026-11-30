@@ -7,14 +7,14 @@ import {
 import { router } from 'expo-router'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
+import { IconArrowNarrowLeft } from '@tabler/icons-react-native';
 
 export function CabecalhoTela({ titulo }: { titulo: string }) {
     return (
         <View style={styles.cabecalho}>
 
             <Pressable onPress={() => router.back()} hitSlop={12} accessibilityLabel="Voltar">
-                <FontAwesomeFreeSolid name="arrow-left" size={20} color={Cores.preto} />
+                <IconArrowNarrowLeft size={20} color={Cores.preto} />
             </Pressable>
 
             <Text style={styles.titulo}>{titulo}</Text>

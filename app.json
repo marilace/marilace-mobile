@@ -35,7 +35,6 @@
           "imageWidth": 76
         }
       ],
-      "@react-native-vector-icons/fontawesome6",
       "expo-status-bar",
       "@react-native-google-signin/google-signin",
       "expo-image",

@@ -12,7 +12,6 @@ import {
 import { router } from 'expo-router';
 import { Fontes } from '@/constants/Fontes';
 import { Cores } from '@/constants/Cores';
-import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid";
 
 export default function Inicio() {
 

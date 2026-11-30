@@ -13,7 +13,7 @@ import { ToggleSwitch } from '@/components/buttons/ToggleSwitch'
 import { useAcessibilidade, type TamanhoFonte } from '@/contexts/AcessibilidadeContexto'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
+import { IconContrast, IconMoon, IconRefresh, IconRotate2, IconTextSize } from '@tabler/icons-react-native'
 
 const OPCOES_FONTE: { valor: TamanhoFonte; label: string }[] = [
     { valor: 'normal', label: 'Normal' },
@@ -32,17 +32,17 @@ export default function ConfigAcessibilidade() {
 
             <ScrollView contentContainerStyle={configStyles.conteudo}>
                 <Text style={configStyles.categoria}>Aparência</Text>
-                <ItemConfiguracao icone="moon" titulo="Modo escuro" descricao="Usa um tema com fundo escuro">
+                <ItemConfiguracao icone={IconMoon} titulo="Modo escuro" descricao="Usa um tema com fundo escuro">
                     <ToggleSwitch ativo={modoEscuro} onChange={() => alternar('modoEscuro')} label="Ativar modo escuro" />
                 </ItemConfiguracao>
-                <ItemConfiguracao icone="circle-half-stroke" titulo="Alto contraste" descricao="Aumenta o contraste de cores">
+                <ItemConfiguracao icone={IconContrast} titulo="Alto contraste" descricao="Aumenta o contraste de cores">
                     <ToggleSwitch ativo={altoContraste} onChange={() => alternar('altoContraste')} label="Ativar alto contraste" />
                 </ItemConfiguracao>
 
                 <Text style={configStyles.categoria}>Leitura</Text>
                 <View style={styles.linhaFonte}>
                     <View style={styles.iconWrapper}>
-                        <FontAwesomeFreeSolid name="text-height" size={16} color={Cores.primaria} />
+                        <IconTextSize size={16} color={Cores.primaria} />
                     </View>
                     <View style={{ flex: 1 }}>
                         <Text style={styles.tituloLinha}>Tamanho do texto</Text>
@@ -63,12 +63,12 @@ export default function ConfigAcessibilidade() {
                 </View>
 
                 <Text style={configStyles.categoria}>Movimento</Text>
-                <ItemConfiguracao icone="rotate" titulo="Reduzir animações" descricao="Diminui movimentos e transições">
+                <ItemConfiguracao icone={IconRotate2} titulo="Reduzir animações" descricao="Diminui movimentos e transições">
                     <ToggleSwitch ativo={reduzirMovimento} onChange={() => alternar('reduzirMovimento')} label="Reduzir animações" />
                 </ItemConfiguracao>
 
                 <Pressable style={styles.btnRestaurar} onPress={restaurarPadrao}>
-                    <FontAwesomeFreeSolid name="arrows-rotate" size={14} color={Cores.primariaEscura} />
+                    <IconRefresh size={14} color={Cores.primariaEscura} />
                     <Text style={configStyles.linkAcao}>Restaurar configurações padrão</Text>
                 </Pressable>
             </ScrollView>

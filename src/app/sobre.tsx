@@ -12,8 +12,7 @@ import {
 import { router } from 'expo-router'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
-import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin } from '@tabler/icons-react-native'
+import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconArrowNarrowLeft } from '@tabler/icons-react-native'
 
 const equipe = 'https://i.imgur.com/DF0I82T.jpeg'
 const ana = 'https://i.imgur.com/6lcZcHJ.jpeg'
@@ -118,7 +117,7 @@ export default function Sobre() {
 
             <View style={styles.cabecalho}>
                 <Pressable onPress={voltar} hitSlop={12} accessibilityLabel="Voltar">
-                    <FontAwesomeFreeSolid name="arrow-left" size={20} color={Cores.primariaEscura} />
+                    <IconArrowNarrowLeft size={20} color={Cores.primariaEscura} />
                 </Pressable>
                 <Text style={styles.cabecalhoTitulo}>Sobre</Text>
                 <View style={{ width: 20 }} />

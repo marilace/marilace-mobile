@@ -19,7 +19,7 @@ import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
 import { useAutenticacao } from '@/hooks/useAutenticacao'
 import { usePublicacoes } from '@/hooks/usePublicacoes'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
+import { IconPhoto, IconUser, IconX } from '@tabler/icons-react-native'
 
 export default function NovoPost() {
     const { usuario } = useAutenticacao()
@@ -113,7 +113,7 @@ export default function NovoPost() {
                         ) : (
 
                             <View style={styles.avatarPadrao}>
-                                <FontAwesomeFreeSolid name="user" size={18} color={Cores.primaria} />
+                                <IconUser size={18} color={Cores.primaria} />
                             </View>
                             
                         )}
@@ -143,7 +143,7 @@ export default function NovoPost() {
                                 onPress={removerImagem}
                                 accessibilityLabel="Remover imagem"
                             >
-                                <FontAwesomeFreeSolid name="xmark" size={14} color={Cores.branco} />
+                                <IconX size={14} color={Cores.branco} />
                             </Pressable>
                         </View>
                     )}
@@ -153,7 +153,7 @@ export default function NovoPost() {
 
                 <View style={styles.barraAcoes}>
                     <Pressable style={styles.acao} onPress={escolherImagem} disabled={enviando}>
-                        <FontAwesomeFreeSolid name="image" size={22} color={Cores.preto} />
+                        <IconPhoto size={22} color={Cores.preto} />
                     </Pressable>
                 </View>
             </KeyboardAvoidingView>

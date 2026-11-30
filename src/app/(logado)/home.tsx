@@ -16,8 +16,8 @@ import { useAutenticacao } from '@/hooks/useAutenticacao'
 import { formatarTempo } from '@/utils/formatarTempo'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import { router } from 'expo-router'
+import { IconBell, IconUser } from '@tabler/icons-react-native'
 
 export default function Forum() {
     const { usuario } = useAutenticacao()
@@ -46,7 +46,7 @@ export default function Forum() {
                     hitSlop={8}
                     accessibilityLabel="Notificações"
                     >
-                        <FontAwesomeFreeSolid name="bell" size={20} color={Cores.primaria}/>
+                        <IconBell size={24} color={Cores.primaria}/>
                     </Pressable>
 
                     <Pressable
@@ -57,7 +57,7 @@ export default function Forum() {
                         {usuario?.photoURL ? (
                             <Image source={{ uri: usuario?.photoURL }} style={styles.avatarImg} />
                         ) : (
-                            <FontAwesomeFreeSolid name="user" size={16} color={Cores.primaria} />
+                            <IconUser size={16} color={Cores.primaria} />
                         )}
                     </Pressable>
 

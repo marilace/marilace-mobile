@@ -7,6 +7,7 @@ import { ItemConfiguracao } from '@/components/misc/ItemConfiguracao'
 import { ToggleSwitch } from '@/components/buttons/ToggleSwitch'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+import { IconBell, IconMail, IconMessage } from '@tabler/icons-react-native'
 
 export default function ConfigNotificacoes() {
     const [notifPush, setNotifPush] = useState(true)
@@ -20,15 +21,15 @@ export default function ConfigNotificacoes() {
 
             <ScrollView contentContainerStyle={configStyles.conteudo}>
 
-                <ItemConfiguracao icone="bell" titulo="Notificações push" descricao="Avisos em tempo real no aparelho">
+                <ItemConfiguracao icone={IconBell} titulo="Notificações push" descricao="Avisos em tempo real no aparelho">
                     <ToggleSwitch ativo={notifPush} onChange={() => setNotifPush((v) => !v)} label="Notificações push" />
                 </ItemConfiguracao>
 
-                <ItemConfiguracao icone="envelope" titulo="Notificações por e-mail" descricao="Receba um resumo por e-mail">
+                <ItemConfiguracao icone={IconMail} titulo="Notificações por e-mail" descricao="Receba um resumo por e-mail">
                     <ToggleSwitch ativo={notifEmail} onChange={() => setNotifEmail((v) => !v)} label="Notificações por e-mail" />
                 </ItemConfiguracao>
 
-                <ItemConfiguracao icone="volume-high" titulo="Som de notificação" descricao="Toca um som ao receber notificações">
+                <ItemConfiguracao icone={IconMessage} titulo="Som de notificação" descricao="Toca um som ao receber notificações">
                     <ToggleSwitch ativo={notifSom} onChange={() => setNotifSom((v) => !v)} label="Som de notificação" />
                 </ItemConfiguracao>
 

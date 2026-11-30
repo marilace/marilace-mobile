@@ -19,7 +19,8 @@ import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
 import { EMBLEMAS_DISPONIVEIS } from '@/constants/Emblemas'
 import { useAutenticacao } from '@/hooks/useAutenticacao'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
+import { IconAt, IconCamera, IconUser } from '@tabler/icons-react-native'
+
 
 export default function EditarPerfil() {
     const { usuario, atualizarPerfil, atualizarFotoPerfil, atualizarBanner, alterarUsername } = useAutenticacao()
@@ -214,8 +215,7 @@ export default function EditarPerfil() {
                                 style={styles.banner}
                             />
                             <View style={styles.btnTrocarBanner}>
-                                <FontAwesomeFreeSolid
-                                    name="camera"
+                                <IconCamera
                                     size={12}
                                     color={Cores.preto}
                                 />
@@ -232,11 +232,11 @@ export default function EditarPerfil() {
                                 />
                             ) : (
                                 <View style={styles.avatarPadrao}>
-                                    <FontAwesomeFreeSolid name="user" size={32} color={Cores.primaria} />
+                                    <IconUser size={32} color={Cores.primaria} />
                                 </View>
                             )}
                             <View style={styles.btnTrocarFoto}>
-                                <FontAwesomeFreeSolid name="camera" size={14} color={Cores.preto} />
+                                <IconCamera size={14} color={Cores.preto} />
                             </View>
                         </Pressable>
                     </View>
@@ -258,7 +258,7 @@ export default function EditarPerfil() {
                         <Text style={styles.rotulo}>Nome de usuário</Text>
                         <View style={styles.sombra}>
                             <View style={styles.inputComPrefixo}>
-                                <FontAwesomeFreeSolid name="at" size={14} color={Cores.cinza} />
+                                <IconAt size={14} color={Cores.cinza} />
                                 <TextInput
                                     style={styles.inputPrefixado}
                                     value={username}

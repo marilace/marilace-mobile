@@ -10,18 +10,16 @@ import {
     StyleSheet,
 } from 'react-native'
 import { useLocalSearchParams } from 'expo-router'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import { ChipClicavel } from '@/components/misc/ChipClicavel'
 import { CardPerfil } from '@/components/misc/CardPerfil'
 import { CardOportunidade } from '@/components/misc/CardOportunidade'
 import { Post } from '@/components/post/Post'
 import { ArtigoBlog } from '@/components/post/ArtigoBlog'
-
 import { usePesquisa } from '@/hooks/usePesquisa'
 import { formatarTempo } from '@/utils/formatarTempo'
-
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '../../constants/Fontes';
+import { IconBriefcase, IconCircleX, IconClipboardSmile, IconMoodConfused, IconNews, IconSearch, IconUsers } from '@tabler/icons-react-native'
 
 type Filtro = 'tudo' | 'pessoas' | 'posts' | 'artigos' | 'oportunidades'
 
@@ -81,8 +79,7 @@ export default function Pesquisa() {
         >
             <View style={styles.cabecalho}>
                 <Text style={styles.titulo}>
-                    <FontAwesomeFreeSolid
-                        name="magnifying-glass"
+                    <IconSearch
                         size={24}
                         color={Cores.primaria}
                     />
@@ -95,8 +92,7 @@ export default function Pesquisa() {
             </View>
 
             <View style={styles.barraPesquisa}>
-                <FontAwesomeFreeSolid
-                    name="magnifying-glass"
+                <IconSearch
                     size={17}
                     color={Cores.cinza}
                 />
@@ -117,8 +113,7 @@ export default function Pesquisa() {
                         onPress={limparPesquisa}
                         hitSlop={10}
                     >
-                        <FontAwesomeFreeSolid
-                            name="circle-xmark"
+                        <IconCircleX
                             size={17}
                             color={Cores.cinza}
                         />
@@ -129,8 +124,7 @@ export default function Pesquisa() {
             {!termoValido && (
                 <View style={styles.vazio}>
                     <View style={styles.iconeVazio}>
-                        <FontAwesomeFreeSolid
-                            name="magnifying-glass"
+                        <IconSearch
                             size={28}
                             color={Cores.primaria}
                         />
@@ -191,8 +185,7 @@ export default function Pesquisa() {
                     {!carregando && total === 0 && (
                         <View style={styles.vazio}>
                             <View style={styles.iconeVazio}>
-                                <FontAwesomeFreeSolid
-                                    name="face-frown"
+                                <IconMoodConfused
                                     size={28}
                                     color={Cores.primaria}
                                 />
@@ -211,8 +204,7 @@ export default function Pesquisa() {
                     {!carregando && exibe('pessoas') && usuarios.length > 0 && (
                         <View style={styles.secao}>
                             <View style={styles.tituloSecao}>
-                                <FontAwesomeFreeSolid
-                                    name="users"
+                                <IconUsers
                                     size={19}
                                     color={Cores.primaria}
                                 />
@@ -244,8 +236,7 @@ export default function Pesquisa() {
                     {!carregando && exibe('posts') && publicacoes.length > 0 && (
                         <View style={styles.secao}>
                             <View style={styles.tituloSecao}>
-                                <FontAwesomeFreeSolid
-                                    name="newspaper"
+                                <IconNews
                                     size={19}
                                     color={Cores.primaria}
                                 />
@@ -284,8 +275,7 @@ export default function Pesquisa() {
                     {!carregando && exibe('artigos') && artigos.length > 0 && (
                         <View style={styles.secao}>
                             <View style={styles.tituloSecao}>
-                                <FontAwesomeFreeSolid
-                                    name="book-open"
+                                <IconClipboardSmile
                                     size={19}
                                     color={Cores.primaria}
                                 />
@@ -316,8 +306,7 @@ export default function Pesquisa() {
                     {!carregando && exibe('oportunidades') && oportunidades.length > 0 && (
                         <View style={styles.secao}>
                             <View style={styles.tituloSecao}>
-                                <FontAwesomeFreeSolid
-                                    name="briefcase"
+                                <IconBriefcase
                                     size={19}
                                     color={Cores.primaria}
                                 />

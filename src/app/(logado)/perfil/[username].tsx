@@ -12,7 +12,6 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import { useLocalSearchParams } from 'expo-router'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
 import { usePerfil } from '@/hooks/usePerfil'
@@ -24,6 +23,7 @@ import { Post } from '@/components/post/Post'
 import { Emblemas } from '@/components/misc/Emblemas'
 import { router } from 'expo-router'
 import { ModalLinks } from '@/components/modais/ModalLinks'
+import { IconHelp, IconLink, IconMoodConfused, IconUser, IconUserCheck, IconUserEdit, IconUserPlus } from '@tabler/icons-react-native'
 
 const FUNDO_PADRAO = 'https://i.imgur.com/6vAOHB9.png'
 
@@ -52,7 +52,7 @@ export default function Perfil() {
         return (
             <SafeAreaView style={styles.tela}>
                 <View style={styles.vazio}>
-                    <FontAwesomeFreeSolid name="circle-question" size={48} color={Cores.primaria} />
+                    <IconHelp size={48} color={Cores.primaria} />
                     <Text style={styles.vazioTexto}>Perfil não encontrado.</Text>
                 </View>
             </SafeAreaView>
@@ -72,7 +72,7 @@ export default function Perfil() {
                     <Image source={{ uri: perfil.photoURL }} style={styles.avatar} />
                 ) : (
                     <View style={styles.avatarPadrao}>
-                        <FontAwesomeFreeSolid name="user" size={40} color={Cores.primaria} />
+                        <IconUser size={40} color={Cores.primaria} />
                     </View>
                 )}
 
@@ -110,13 +110,13 @@ export default function Perfil() {
 
                 {!!perfil.bio && <Text style={styles.bio}>{perfil.bio}</Text>}
                 <Pressable  style={styles.btnLinks} onPress={() => setModalLinksAberto(true)}>
-                    <FontAwesomeFreeSolid name="link" size={12} color={Cores.cinza} />
+                    <IconLink size={12} color={Cores.cinza} />
                     <Text style={styles.btnLinksTexto}>Ver Links</Text>
                 </Pressable>
 
                 {ehMeuProprioPerfil ? (
                     <Pressable style={styles.btnEditar} onPress={abrirEdicao}>
-                        <FontAwesomeFreeSolid name="user-pen" size={16} color={Cores.preto} />
+                        <IconUserEdit size={16} color={Cores.preto} />
                         <Text style={styles.btnSeguirTexto}>Editar perfil</Text>
                     </Pressable>
                 ) : (
@@ -125,11 +125,11 @@ export default function Perfil() {
                     onPress={alternarSeguir}
                     disabled={atualizando}
                     >
-                        <FontAwesomeFreeSolid
-                        name={seguindo ? 'user-check' : 'user-plus'}
-                        size={16}
-                        color={Cores.preto}
-                        />
+                        {seguindo ? (
+                            <IconUserCheck size={16} color={Cores.preto}/>
+                        ) : (
+                            <IconUserPlus size={16} color={Cores.preto} />
+                        )}
                         <Text style={styles.btnSeguirTexto}>
                             {seguindo ? 'Seguindo' : 'Seguir'}
                         </Text>
@@ -164,7 +164,7 @@ export default function Perfil() {
                 ItemSeparatorComponent={() => <View style={styles.separador} />}
                 ListEmptyComponent={
                     <View style={styles.vazio}>
-                        <FontAwesomeFreeSolid name="face-frown" size={40} color={Cores.cinza} />
+                        <IconMoodConfused size={40} color={Cores.cinza} />
                         <Text style={styles.vazioTexto}>Nada aqui ainda!</Text>
                     </View>
                 }

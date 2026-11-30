@@ -1,10 +1,10 @@
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native'
 import { router } from 'expo-router'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import { Emblemas } from './Emblemas'
 import { useSeguir } from '@/hooks/useSeguir'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+import { IconUser, IconUserCheck, IconUserPlus } from '@tabler/icons-react-native'
 
 interface CardPerfilProps {
     uid: string
@@ -47,8 +47,7 @@ export function CardPerfil({
                     />
                 ) : (
                     <View style={styles.avatarDefault}>
-                        <FontAwesomeFreeSolid
-                            name="user"
+                        <IconUser
                             size={20}
                             color={Cores.primaria}
                         />
@@ -97,11 +96,11 @@ export function CardPerfil({
                     }
                     activeOpacity={0.8}
                 >
-                    <FontAwesomeFreeSolid
-                        name={seguindo ? 'user-check' : 'user-plus'}
-                        size={16}
-                        color={Cores.preto}
-                    />
+                    {seguindo ? (
+                        <IconUserCheck size={16} color={Cores.preto}/>
+                    ) : (
+                        <IconUserPlus size={16} color={Cores.preto}/>
+                    )}
                 </TouchableOpacity>
             )}
         </View>

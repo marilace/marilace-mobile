@@ -1,22 +1,22 @@
 import { StyleSheet, Text, View } from 'react-native'
-import type { ReactNode } from 'react'
+import type { ReactNode, ComponentType } from 'react'
+import type { IconProps } from '@tabler/icons-react-native'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { FontAwesomeFreeSolid, type FontAwesomeFreeSolidIconName } from '@react-native-vector-icons/fontawesome-free-solid'
 
 interface ItemConfiguracaoProps {
-    icone: FontAwesomeFreeSolidIconName
+    icone: ComponentType<IconProps>
     titulo: string
     descricao?: string
     children: ReactNode
 }
 
-export function ItemConfiguracao({ icone, titulo, descricao, children }: ItemConfiguracaoProps) {
+export function ItemConfiguracao({ icone: Icon, titulo, descricao, children }: ItemConfiguracaoProps) {
     return (
         <View style={styles.item}>
             <View style={styles.info}>
                 <View style={styles.iconWrapper}>
-                    <FontAwesomeFreeSolid name={icone} size={16} color={Cores.primaria} />
+                    <Icon size={16} color={Cores.primaria} />
                 </View>
                 <View style={styles.textos}>
                     <Text style={styles.titulo}>{titulo}</Text>

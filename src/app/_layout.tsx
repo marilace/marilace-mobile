@@ -8,9 +8,6 @@ import {
   signInWithEmailAndPassword,
 } from "@/services/Firebase";
 
-//TODO: substituir pelo tabler icons (a mesma q o web)
-import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid";
-
 import { useFonts } from "expo-font";
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";

@@ -11,9 +11,8 @@ import { StatusBar } from 'expo-status-bar'
 import { CabecalhoTela } from '@/components/misc/CabecalhoTela'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
-import { IconBrandGithub, IconBrandInstagram, IconMail } from '@tabler/icons-react-native'
 import { VERSAO_ATUAL } from '@/types/Versoes'
+import { IconBrandGithub, IconBrandInstagram, IconFileText, IconMail, IconSpeakerphone } from '@tabler/icons-react-native'
 
 export default function ConfigSobre() {
     return (
@@ -46,17 +45,17 @@ export default function ConfigSobre() {
                 <View style={styles.redes}>
 
                     <Pressable style={[styles.redeItem, styles.github]} onPress={() => Linking.openURL('https://github.com/marilace/marilace-mobile')}>
-                        <IconBrandGithub size={16} color={Cores.preto} />
+                        <IconBrandGithub size={16} color={Cores.primariaEscura} />
                         <Text style={styles.redeTexto}>GitHub</Text>
                     </Pressable>
 
                     <Pressable style={[styles.redeItem, styles.instagram]} onPress={() => Linking.openURL('https://www.instagram.com/projetomarilace/')}>
-                        <IconBrandInstagram size={16} color={Cores.preto} />
+                        <IconBrandInstagram size={16} color={Cores.primariaEscura} />
                         <Text style={styles.redeTexto}>Instagram</Text>
                     </Pressable>
 
                     <Pressable style={[styles.redeItem, styles.email]} onPress={() => Linking.openURL('mailto:projetomarilace@gmail.com')}>
-                        <IconMail size={16} color={Cores.preto} />
+                        <IconMail size={16} color={Cores.primariaEscura} />
                         <Text style={styles.redeTexto}>E-mail</Text>
                     </Pressable>
 
@@ -65,12 +64,12 @@ export default function ConfigSobre() {
                 <Text style={configStyles.categoria}>Documentos</Text>
 
                 <Pressable style={styles.linkLegal}>
-                    <FontAwesomeFreeSolid name="file-lines" size={16} color={Cores.primariaEscura} />
+                    <IconFileText size={16} color={Cores.primariaEscura} />
                     <Text style={styles.linkLegalTexto}>Termos de uso</Text>
                 </Pressable>
 
                 <Pressable style={styles.linkLegal}>
-                    <FontAwesomeFreeSolid name="bullhorn" size={16} color={Cores.primariaEscura} />
+                    <IconSpeakerphone size={16} color={Cores.primariaEscura} />
                     <Text style={styles.linkLegalTexto}>Notas de versão</Text>
                 </Pressable>
 

@@ -18,8 +18,8 @@ import { Fontes } from '@/constants/Fontes'
 import { useComentarios, useCriarComentario, useCurtidaComentario } from '@/hooks/useComentarios'
 import { useAutenticacao } from '@/hooks/useAutenticacao'
 import { formatarTempo } from '@/utils/formatarTempo'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import type { ComentarioTipo, ComentarioComRespostas } from '@/types/Comentario'
+import { IconArrowBackUp, IconMessage, IconSend, IconStar, IconUser, IconX } from '@tabler/icons-react-native'
 
 type ModalComentariosProps = {
     aberto: boolean
@@ -47,8 +47,7 @@ function BotaoCurtirComentario({ postId, comentario }: { postId: string; comenta
             accessibilityState={{ selected: curtido }}
             hitSlop={6}
         >
-            <FontAwesomeFreeSolid
-                name="star"
+            <IconStar
                 size={16}
                 color={curtido ? Cores.primaria : Cores.cinza}
             />
@@ -164,8 +163,7 @@ export function ModalComentarios({ aberto, postId, authorId, fechar }: ModalCome
                     }
                 ]}
             >
-                <FontAwesomeFreeSolid
-                    name="user"
+                <IconUser
                     size={tamanho * 0.42}
                     color={Cores.primaria}
                 />
@@ -217,8 +215,7 @@ export function ModalComentarios({ aberto, postId, authorId, fechar }: ModalCome
                         disabled={!textoResposta.trim() || enviando}
                         accessibilityLabel="Enviar resposta"
                     >
-                        <FontAwesomeFreeSolid
-                            name="paper-plane"
+                        <IconSend
                             size={16}
                             color={Cores.preto}
                         />
@@ -277,8 +274,7 @@ export function ModalComentarios({ aberto, postId, authorId, fechar }: ModalCome
                             onPress={() => abrirResposta(item, raizId)}
                             hitSlop={6}
                         >
-                            <FontAwesomeFreeSolid
-                                name="reply"
+                            <IconArrowBackUp
                                 size={16}
                                 color={Cores.cinza}
                             />
@@ -321,7 +317,7 @@ export function ModalComentarios({ aberto, postId, authorId, fechar }: ModalCome
                 <View style={styles.cabecalho}>
                     <Text style={styles.titulo}>Comentários</Text>
                     <Pressable onPress={fecharModal} accessibilityLabel="Fechar" hitSlop={10}>
-                        <FontAwesomeFreeSolid name="xmark" size={20} color={Cores.preto} />
+                        <IconX size={20} color={Cores.preto} />
                     </Pressable>
                 </View>
 
@@ -350,8 +346,7 @@ export function ModalComentarios({ aberto, postId, authorId, fechar }: ModalCome
                         ]}
                         ListEmptyComponent={
                             <View style={styles.vazio}>
-                                <FontAwesomeFreeSolid
-                                    name="comment"
+                                <IconMessage
                                     size={32}
                                     color={Cores.cinza}
                                 />
@@ -398,8 +393,7 @@ export function ModalComentarios({ aberto, postId, authorId, fechar }: ModalCome
                             disabled={!texto.trim() || enviando}
                             accessibilityLabel="Enviar comentário"
                         >
-                            <FontAwesomeFreeSolid
-                                name="paper-plane"
+                            <IconSend
                                 size={16}
                                 color={Cores.preto}
                             />

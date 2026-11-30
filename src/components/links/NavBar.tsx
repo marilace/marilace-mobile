@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Cores } from '@/constants/Cores'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import { router, usePathname } from 'expo-router'
+import { IconClipboardSmile, IconHome, IconNews, IconPencilStar, IconSearch } from '@tabler/icons-react-native'
 
 export function NavBar() {
     const insets = useSafeAreaInsets()
@@ -22,9 +22,8 @@ export function NavBar() {
             hitSlop={10}
             accessibilityLabel="Início"
             >
-                <FontAwesomeFreeSolid
-                name="house"
-                size={20}
+                <IconHome
+                size={30}
                 color={
                     pathname === '/home'
                         ? Cores.branco
@@ -38,9 +37,8 @@ export function NavBar() {
             hitSlop={10}
             accessibilityLabel="Pesquisar"
             >
-                <FontAwesomeFreeSolid
-                name="magnifying-glass"
-                size={20}
+                <IconSearch
+                size={30}
                 color={
                     pathname === '/pesquisar'
                         ? Cores.branco
@@ -55,9 +53,8 @@ export function NavBar() {
                 style={({ pressed }) => [ styles.botaoNovo, pressed && { transform: [{ scale: 0.95 }] }]}
                 accessibilityLabel="Nova publicação"
                 >
-                    <FontAwesomeFreeSolid
-                    name="pen"
-                    size={20}
+                    <IconPencilStar
+                    size={28}
                     />
                 </Pressable>
             </View>
@@ -67,9 +64,8 @@ export function NavBar() {
             hitSlop={10}
             accessibilityLabel="Blog"
             >
-                <FontAwesomeFreeSolid
-                name="book-open"
-                size={20}
+                <IconNews
+                size={30}
                 color={
                     pathname === '/blog'
                         ? Cores.branco
@@ -83,9 +79,8 @@ export function NavBar() {
             hitSlop={10}
             accessibilityLabel="Oportunidades"
             >
-                <FontAwesomeFreeSolid
-                name="clipboard"
-                size={20}
+                <IconClipboardSmile
+                size={30}
                 color={
                     pathname === '/oportunidades'
                         ? Cores.branco

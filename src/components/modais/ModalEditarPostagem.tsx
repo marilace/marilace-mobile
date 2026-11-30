@@ -11,7 +11,7 @@ import {
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
 import { usePublicacoes } from '@/hooks/usePublicacoes'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
+import { IconX } from '@tabler/icons-react-native'
 
 type ModalEditarPostagemProps = {
     aberto: boolean;
@@ -62,7 +62,7 @@ export function ModalEditarPostagem({ aberto, postId, conteudoAtual, imagemUrl, 
                 <View style={styles.cabecalho}>
                     <Text style={styles.titulo}>Editar publicação</Text>
                     <Pressable style={styles.btnFechar} onPress={fechar} accessibilityLabel="Fechar">
-                        <FontAwesomeFreeSolid name="xmark" size={18} color={Cores.preto} />
+                        <IconX size={18} color={Cores.preto} />
                     </Pressable>
                 </View>
 

@@ -7,7 +7,7 @@ import {
 } from 'react-native'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
+import { IconPencil, IconTrash } from '@tabler/icons-react-native'
 
 type ModalAcoesPostagemProps = {
     aberto: boolean
@@ -25,12 +25,12 @@ export function ModalAcoesPostagem({ aberto, fechar, onEditar, onExcluir }: Moda
                 <View style={styles.puxador} />
 
                 <Pressable style={styles.item} onPress={onEditar}>
-                    <FontAwesomeFreeSolid name="pen" size={16} color={Cores.primariaEscura} />
+                    <IconPencil size={16} color={Cores.primariaEscura} />
                     <Text style={styles.itemTexto}>Editar</Text>
                 </Pressable>
 
                 <Pressable style={styles.item} onPress={onExcluir}>
-                    <FontAwesomeFreeSolid name="trash" size={16} color={Cores.rosa} />
+                    <IconTrash size={16} color={Cores.rosa} />
                     <Text style={[styles.itemTexto, { color: Cores.rosa }]}>Excluir</Text>
                 </Pressable>
 

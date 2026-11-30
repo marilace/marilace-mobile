@@ -10,9 +10,9 @@ import { useSalvo } from '@/hooks/useSalvos'
 import { ModalAcoesPostagem } from '../modais/ModalAcoesPostagem'
 import { ModalEditarPostagem } from '../modais/ModalEditarPostagem'
 import { ModalConfirmacao } from '../modais/ModalConfirmacao'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import { ModalComentarios } from '../modais/ModalComentarios'
 import { router } from 'expo-router'
+import { IconBookmark, IconBookmarkFilled, IconDots, IconMessage, IconShare, IconStar, IconStarFilled } from '@tabler/icons-react-native'
 
 interface PostProps {
     postId: string;
@@ -91,7 +91,9 @@ export function Post({
                 <View style={styles.info}>
                     <View style={styles.nomeLinha}>
                         <Text style={styles.nome}>{nome}</Text>
-                        {verificado && <FontAwesomeFreeSolid name="circle-check" size={13} color={Cores.verde} />}
+                        {verificado && 
+                            <Image source={require('@/assets/images/verificado.png')} style={styles.verificado}/>
+                        }
                         <Emblemas ids={emblemas} />
                     </View>
                     <Text style={styles.usuario}>@{username} • {tempo}</Text>
@@ -103,7 +105,7 @@ export function Post({
                     onPress={() => setMenuAberto(true)}
                     accessibilityLabel="Opções da publicação"
                     >
-                        <FontAwesomeFreeSolid name="ellipsis" size={16} color={Cores.preto} />
+                        <IconDots size={16} color={Cores.preto} />
                     </Pressable>
                 )}
             </Pressable>
@@ -117,31 +119,31 @@ export function Post({
             <View style={styles.rodape}>
                 <View style={styles.acoes}>
                     <Pressable style={styles.acao} onPress={alternarCurtida} accessibilityLabel="Curtir">
-                        <FontAwesomeFreeSolid
-                        name="star"
-                        size={18}
-                        color={curtido ? Cores.primaria : Cores.preto}
-                        />
+                        {curtido ? (
+                            <IconStarFilled size={20} color={Cores.primaria}/>
+                        ) : (
+                            <IconStar size={20} color={Cores.preto}/>
+                        )}
                         <Text style={styles.numero}>{curtidas}</Text>
                     </Pressable>
 
                     <Pressable style={styles.acao} onPress={() => setModalComentariosAberto(true)}>
-                        <FontAwesomeFreeSolid name="comment" size={18} color={Cores.preto} />
+                        <IconMessage size={18} color={Cores.preto} />
                         <Text style={styles.numero}>{comentarios}</Text>
                     </Pressable>
 
                     <View style={styles.acao}>
-                        <FontAwesomeFreeSolid name="share-nodes" size={18} color={Cores.preto} />
+                        <IconShare size={18} color={Cores.preto} />
                         <Text style={styles.numero}>{compartilhamentos}</Text>
                     </View>
                 </View>
 
                 <Pressable onPress={alternarSalvo} hitSlop={10} accessibilityLabel="Salvar">
-                    <FontAwesomeFreeSolid
-                    name="bookmark"
-                    size={18}
-                    color={salvo ? Cores.primariaEscura : Cores.preto}
-                    />
+                        {salvo ? (
+                            <IconBookmarkFilled size={20} color={Cores.primariaEscura}/>
+                        ) : (
+                            <IconBookmark size={20} color={Cores.preto}/>
+                        )}
                 </Pressable>
             </View>
 
@@ -227,6 +229,10 @@ const styles = StyleSheet.create({
         fontSize: Fontes.P,
         fontWeight: '600',
         color: Cores.preto
+    },
+    verificado:{
+        width: 12,
+        height: 12
     },
     usuario: {
         fontFamily: Fontes.base,

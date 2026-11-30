@@ -4,23 +4,28 @@ import {
     Text, 
     View 
 } from 'react-native'
+import {
+    IconHeart,
+    IconUserPlus,
+    IconMessage,
+    IconAt,
+    IconMoodSmileBeam
+} from '@tabler/icons-react-native'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import type { NotificacaoTipo, TipoNotificacao } from '@/types/Notificacao'
 import { formatarTempo } from '@/utils/formatarTempo'
 
-type NomeIcone = React.ComponentProps<typeof FontAwesomeFreeSolid>['name']
 
-const iconePorTipo: Record<TipoNotificacao, NomeIcone> = {
-    curtida: 'star',
-    seguidor: 'user-plus',
-    comentario: 'comment',
-    mencao: 'at',
-    sistema: 'face-smile',
+const iconesPorTipo = {
+    curtida: IconHeart,
+    seguidor: IconUserPlus,
+    comentario: IconMessage,
+    mencao: IconAt,
+    sistema: IconMoodSmileBeam
 }
 
-const corPorTipo: Record<TipoNotificacao, string> = {
+const coresPorTipo = {
     curtida: Cores.rosa,
     seguidor: Cores.primariaEscura,
     comentario: Cores.verde,
@@ -34,10 +39,13 @@ interface ItemNotificacaoProps {
 }
 
 export function ItemNotificacao({ notificacao, onPress }: ItemNotificacaoProps) {
+    const Icon = iconesPorTipo[notificacao.tipo]
+    const cor = coresPorTipo[notificacao.tipo]
+
     return (
         <Pressable style={[styles.container, !notificacao.lida && styles.naoLida]} onPress={onPress}>
-            <View style={[styles.icone, { backgroundColor: corPorTipo[notificacao.tipo] }]}>
-                <FontAwesomeFreeSolid name={iconePorTipo[notificacao.tipo]} size={16} color={Cores.branco} />
+            <View style={[styles.icone, { backgroundColor: cor }]}>
+                <Icon size={16} color={Cores.branco} />
             </View>
 
             <View style={styles.textos}>

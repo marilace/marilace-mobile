@@ -16,8 +16,8 @@ import { useItensSalvos } from '@/hooks/useSalvos'
 import { Post } from '@/components/post/Post'
 import { ArtigoBlog } from '@/components/post/ArtigoBlog'
 import { formatarTempo } from '@/utils/formatarTempo'
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import type { ItemSalvo } from '@/types/Salvo'
+import { IconArrowNarrowLeft, IconBookmark } from '@tabler/icons-react-native'
 
 type Filtro = 'todos' | 'post' | 'artigo'
 
@@ -69,7 +69,7 @@ export default function Salvos() {
 
             <View style={styles.cabecalho}>
                 <Pressable onPress={() => router.back()} hitSlop={10}>
-                    <FontAwesomeFreeSolid name="arrow-left" size={20} color={Cores.preto} />
+                    <IconArrowNarrowLeft size={20} color={Cores.preto} />
                 </Pressable>
                 <Text style={styles.titulo}>Salvos</Text>
                 <View style={{ width: 20 }} />
@@ -104,7 +104,7 @@ export default function Salvos() {
             ) : itensFiltrados.length === 0 ? (
 
                 <View style={styles.vazio}>
-                    <FontAwesomeFreeSolid name="bookmark" size={40} color={Cores.primaria} />
+                    <IconBookmark size={40} color={Cores.primaria} />
                     <Text style={styles.vazioTitulo}>Nada por aqui ainda...</Text>
                     <Text style={styles.vazioTexto}>
                         Toque no ícone de salvar em um post ou artigo para vê-lo aqui depois.

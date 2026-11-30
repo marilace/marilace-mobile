@@ -6,16 +6,13 @@ import {
     ScrollView,
     StyleSheet,
 } from 'react-native'
-
-import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid'
 import { ChipClicavel } from '@/components/misc/ChipClicavel'
 import { CardOportunidade } from '@/components/misc/CardOportunidade'
-
 import { oportunidadesExemplo } from '@/utils/oportunidadesExemplo'
 import { type CategoriaOportunidade } from '@/types/Oportunidade'
-
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+import { IconBriefcase } from '@tabler/icons-react-native'
 
 type Filtro = 'Todos' | CategoriaOportunidade
 
@@ -44,8 +41,7 @@ export default function Oportunidades() {
         >
             <View style={styles.cabecalho}>
                 <View style={styles.tituloContainer}>
-                    <FontAwesomeFreeSolid
-                        name="briefcase"
+                    <IconBriefcase
                         size={25}
                         color={Cores.primaria}
                     />
@@ -78,8 +74,7 @@ export default function Oportunidades() {
 
             {oportunidadesFiltradas.length === 0 ? (
                 <View style={styles.vazio}>
-                    <FontAwesomeFreeSolid
-                        name="briefcase"
+                    <IconBriefcase
                         size={35}
                         color={Cores.cinza}
                     />

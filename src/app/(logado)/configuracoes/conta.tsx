@@ -15,6 +15,7 @@ import { Botao } from '@/components/buttons/Botao'
 import { useAutenticacao } from '@/hooks/useAutenticacao'
 import { Cores } from '@/constants/Cores'
 import { Fontes } from '@/constants/Fontes'
+import { IconLock, IconMail } from '@tabler/icons-react-native'
 
 export default function ConfigConta() {
     const { usuario, deslogar, recuperarSenha } = useAutenticacao()
@@ -42,11 +43,11 @@ export default function ConfigConta() {
             <CabecalhoTela titulo="Conta" />
 
             <ScrollView contentContainerStyle={configStyles.conteudo}>
-                <ItemConfiguracao icone="envelope" titulo="E-mail" descricao={usuario?.email || 'Não informado'}>
+                <ItemConfiguracao icone={IconMail} titulo="E-mail" descricao={usuario?.email || 'Não informado'}>
                     <Text style={configStyles.linkAcao}>Alterar</Text>
                 </ItemConfiguracao>
 
-                <ItemConfiguracao icone="lock" titulo="Senha" descricao="Mantenha uma senha forte e exclusiva">
+                <ItemConfiguracao icone={IconLock} titulo="Senha" descricao="Mantenha uma senha forte e exclusiva">
                     <Text style={configStyles.linkAcao} onPress={alterarSenha}>
                         {enviandoSenha ? 'Enviando...' : 'Alterar'}
                     </Text>
