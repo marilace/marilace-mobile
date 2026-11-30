@@ -11,8 +11,8 @@ export function NavBar() {
     const abrirInicio = () => router.push('/(logado)/home')
     const abrirNovoPost = () => router.push('/(logado)/novo-post')
     const abrirBlog = () => router.push('/(logado)/blog')
-    const abrirSalvos = () => router.push('/(logado)/salvos')
-    const abrirConfiguracoes = () => router.push('/(logado)/configuracoes')
+    const abrirPesquisar = () => router.push('/(logado)/pesquisar')
+    const abrirOportunidades = () => router.push('/(logado)/oportunidades')
 
     return (
         <View style={[ styles.barra, { paddingBottom: insets.bottom } ]} >
@@ -34,7 +34,7 @@ export function NavBar() {
             </Pressable>
 
             <Pressable
-            onPress={abrirSalvos}
+            onPress={abrirPesquisar}
             hitSlop={10}
             accessibilityLabel="Pesquisar"
             >
@@ -79,7 +79,7 @@ export function NavBar() {
             </Pressable>
 
             <Pressable
-            onPress={abrirConfiguracoes}
+            onPress={abrirOportunidades}
             hitSlop={10}
             accessibilityLabel="Oportunidades"
             >
